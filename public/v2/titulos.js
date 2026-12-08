@@ -1,7 +1,7 @@
 /* títulos entram linha a linha (quebra nos <br>), uma vez só */
 (() => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
-  const titulos = [...document.querySelectorAll('main h1, main h2, main h3')];
+  const titulos = [...document.querySelectorAll('main .hero .chamada, main h2, main h3')];
   titulos.forEach(h => {
     const partes = h.innerHTML.split(/<br\s*\/?>/i);
     const manifesto = h.closest('.manifesto');

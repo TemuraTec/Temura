@@ -24,6 +24,17 @@ export default function Page() {
       document.body.appendChild(s);
     }
   }, []);
+  const [oculto, setOculto] = useState(true);
+  useEffect(() => {
+    // o flutuante sai de cena enquanto o botão do topo ou o formulário estão na tela
+    const naTela = new Set<Element>();
+    const olho = new IntersectionObserver((es) => {
+      es.forEach((e) => (e.isIntersecting ? naTela.add(e.target) : naTela.delete(e.target)));
+      setOculto(naTela.size > 0);
+    });
+    document.querySelectorAll(".hero .botao, #contato form").forEach((alvo) => olho.observe(alvo));
+    return () => olho.disconnect();
+  }, []);
   useEffect(() => {
     if (privacy) dialog.current?.showModal();
     else dialog.current?.close();
@@ -92,10 +103,10 @@ export default function Page() {
           <img className="poca poca-topo" data-oleo="topo" data-sem="11" src="/v2/img/poca-hero-topo.webp" alt="" width="900" height="720" />
           <img className="poca poca-base" data-oleo="base" data-sem="47" src="/v2/img/poca-hero-base.webp" alt="" width="1600" height="520" />
           <div className="conteudo">
-            <div className="rotulo">Estúdio criativo &amp; digital</div>
-            <h1>Sua marca.<br />O próximo<br />movimento.</h1>
-            <p>Conectamos design, tráfego e imagem para transformar presença em possibilidade.</p>
-            <a className="botao" href="#contato">Vamos criar algo juntos <span className="seta" aria-hidden="true">↗&#xFE0E;</span></a>
+            <h1 className="rotulo">Sites e tráfego pago para clínicas</h1>
+            <div className="chamada">Sua marca.<br />O próximo<br />movimento.</div>
+            <p>Sites, tráfego pago e imagem para clínicas e consultórios de saúde.</p>
+            <a className="botao" href="#contato">Conte sobre a sua clínica <span className="seta" aria-hidden="true">↗&#xFE0E;</span></a>
           </div>
           <div className="rotulo contador" aria-hidden="true">01 — 05</div>
         </section>
@@ -114,6 +125,7 @@ export default function Page() {
                 <p>Para nós, um site, uma campanha ou um conteúdo só fazem sentido quando ajudam sua empresa a avançar.</p>
               </div>
               <div className="rotulo fecho">Não basta parecer profissional. Sua presença digital precisa gerar negócio.</div>
+              <a className="saber" href="#contato"><span>Vamos conversar sobre a clínica</span><span className="seta" aria-hidden="true">↗&#xFE0E;</span></a>
             </div>
           </div>
         </section>
@@ -128,11 +140,11 @@ export default function Page() {
               <img className="poca poca-dir poca-servico embaixo" data-oleo="dir" data-sem="63" src="/v2/img/poca-secao-dir.webp" alt="" width="760" height="620" loading="lazy" />
               <div>
                 <div className="rotulo">/01 · Design que vende</div>
-                <h3>Sites &amp; Landing pages.</h3>
+                <h3>Sites e landing pages para clínicas.</h3>
                 <p>Seu Site não existe só para apresentar sua empresa. Ele precisa trabalhar por ela: Transformar visitas em Interesse, Interesse em Oportunidades e Oportunidades em Negócios.</p>
                 <p className="destaque">Site é investimento. Todo investimento precisa gerar retorno.</p>
                 <ul className="lista"><li>Estratégia focada em Vendas</li><li>Design Orientado à Negócios</li><li>Conversão &amp; Performance</li><li>Experiência Mobile</li></ul>
-                <a className="saber" href="#contato"><span>Quero saber mais</span><span className="seta" aria-hidden="true">↗&#xFE0E;</span></a>
+                <a className="saber" href="#contato"><span>Quero um site para a clínica</span><span className="seta" aria-hidden="true">↗&#xFE0E;</span></a>
               </div>
               <aside className="ficha">
                 <div className="rotulo">Presença que gera resultado</div>
@@ -145,11 +157,11 @@ export default function Page() {
               <img className="poca poca-dir poca-servico em-cima" data-oleo="dir" data-sem="197" src="/v2/img/poca-secao-dir.webp" alt="" width="760" height="620" loading="lazy" />
               <div>
                 <div className="rotulo">/02 · Tráfego que gera oportunidades</div>
-                <h3>Tráfego pago.</h3>
+                <h3>Tráfego pago para clínicas.</h3>
                 <p>O objetivo não é comprar cliques. É gerar oportunidades. Planejamos, mensuramos e otimizamos campanhas para colocar sua empresa diante das Pessoas Certas — com cada decisão orientada por Dados e Resultados.</p>
                 <p className="destaque">Mídia é investimento. Todo investimento precisa ter propósito de retorno.</p>
                 <ul className="lista"><li>Google &amp; Meta Ads</li><li>Estratégia &amp; segmentação</li><li>Dados &amp; otimização</li></ul>
-                <a className="saber" href="#contato"><span>Quero saber mais</span><span className="seta" aria-hidden="true">↗&#xFE0E;</span></a>
+                <a className="saber" href="#contato"><span>Quero anunciar a clínica</span><span className="seta" aria-hidden="true">↗&#xFE0E;</span></a>
               </div>
               <aside className="ficha">
                 <div className="rotulo">Mídia com direção</div>
@@ -162,10 +174,10 @@ export default function Page() {
               <img className="poca poca-dir poca-servico embaixo" data-oleo="dir" data-sem="223" src="/v2/img/poca-secao-dir.webp" alt="" width="760" height="620" loading="lazy" />
               <div>
                 <div className="rotulo">/03 · Conteúdo que aproxima</div>
-                <h3>Imagem que conta histórias.</h3>
+                <h3>Fotos e vídeos para clínicas.</h3>
                 <p>Damos forma ao que torna sua marca única. Captação de fotos e vídeos para apresentar seu negócio, seus produtos e as pessoas por trás dele.</p>
                 <ul className="lista"><li>Captação de fotos &amp; vídeos</li><li>Conteúdo para redes sociais</li><li>Criativos para campanhas</li></ul>
-                <a className="saber" href="#contato"><span>Quero saber mais</span><span className="seta" aria-hidden="true">↗&#xFE0E;</span></a>
+                <a className="saber" href="#contato"><span>Quero mostrar a clínica</span><span className="seta" aria-hidden="true">↗&#xFE0E;</span></a>
               </div>
               <aside className="ficha">
                 <div className="rotulo">REC · Temura Studio</div>
@@ -186,6 +198,7 @@ export default function Page() {
               <li><div className="rotulo">02</div><h3>Construir.</h3><p>Transformamos a estratégia em design, campanhas e conteúdo. Com você por perto.</p></li>
               <li><div className="rotulo">03</div><h3>Colocar em movimento.</h3><p>Publicamos, acompanhamos e identificamos o que pode evoluir. O lançamento é só o começo.</p></li>
             </ol>
+            <a className="saber" href="#contato"><span>Começar pela conversa</span><span className="seta" aria-hidden="true">↗&#xFE0E;</span></a>
           </div>
         </section>
       
@@ -195,6 +208,7 @@ export default function Page() {
             <div className="rotulo">Criatividade</div>
             <h2>Mais do mesmo?<br />Não é com a gente.</h2>
             <p>Boas ideias precisam levar a algum lugar.</p>
+            <a className="botao" href="#contato">Contar a minha ideia <span className="seta" aria-hidden="true">↗&#xFE0E;</span></a>
           </div>
         </section>
       
@@ -208,6 +222,8 @@ export default function Page() {
               <details><summary>Como funciona o orçamento?</summary><p>Começamos entendendo seu negócio, objetivo e necessidades. Com esse contexto, desenhamos o escopo e enviamos uma proposta com entregas, prazo e investimento.</p></details>
               <details><summary>Ainda não tenho fotos ou conteúdo. Podemos começar?</summary><p>Sim. Organizamos a estrutura e a direção visual primeiro. Depois, podemos planejar a captação e desenvolver os materiais para completar seu projeto.</p></details>
               <details><summary>O site vai funcionar no celular?</summary><p>Sim. A experiência é pensada para celular, tablet e computador, com atenção à leitura, navegação e velocidade.</p></details>
+              <details><summary>Vocês consideram as regras de publicidade da área da saúde?</summary><p>Sim. Cada profissão tem o seu conselho e as suas regras. Antes de publicar, conferimos com você o que a norma da sua profissão permite.</p></details>
+              <a className="saber" href="#contato"><span>Tirar outra dúvida</span><span className="seta" aria-hidden="true">↗&#xFE0E;</span></a>
             </div>
           </div>
         </section>
@@ -222,7 +238,7 @@ export default function Page() {
             </div>
             <div>
               <h2>Toda grande ideia começa com um oi.</h2>
-              <p className="abre">Conte um pouco sobre o seu momento. Vamos descobrir o que podemos criar juntos.</p>
+              <p className="abre">Conte um pouco sobre a sua clínica. Vamos descobrir o que podemos criar juntos.</p>
               
               <form onSubmit={submit}>
                 <label>Seu nome *<input name="name" autoComplete="name" required minLength={2} maxLength={100} /></label>
@@ -263,6 +279,9 @@ export default function Page() {
           </footer>
         </section>
       </main>
+      <a className={oculto ? "flutuante oculto" : "flutuante"} href="#contato" tabIndex={oculto ? -1 : undefined} aria-hidden={oculto}>
+        <span className="longo">Falar com a Temura</span><span className="curto">Conversar</span><span className="seta" aria-hidden="true">↗&#xFE0E;</span>
+      </a>
       <dialog
         ref={dialog}
         aria-labelledby="privacy-title"
