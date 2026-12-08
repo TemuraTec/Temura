@@ -52,6 +52,8 @@ export default function Page() {
         }),
         signal: AbortSignal.timeout(15000),
       });
+      if (response.status === 429)
+        throw new Error("Muitas tentativas seguidas. Aguarde alguns minutos e envie de novo.");
       const result = await response.json();
       if (!response.ok)
         throw new Error(
@@ -272,11 +274,13 @@ export default function Page() {
         <button className="fechar" autoFocus onClick={() => setPrivacy(false)} aria-label="Fechar aviso de privacidade">×</button>
         <span className="rotulo">TEMURA / PRIVACIDADE</span>
         <h2 id="privacy-title">Seu contato,<br />com cuidado.</h2>
-        <p>O formulário coleta nome, e-mail, empresa (opcional), serviço de interesse e mensagem. Usamos esses dados só para avaliar o seu pedido e responder a você, com o consentimento que você marca antes de enviar.</p>
-        <p>Quem responde por esses dados é a Temura.</p>
-        <p>O seu contato chega à Temura por e-mail e fica guardado na nossa caixa de entrada por 12 meses depois do último contato. Para isso, passa por duas empresas estrangeiras: a Netlify, que hospeda o site, e o Resend, que faz o envio. Não vendemos os seus dados nem usamos este formulário para colocar você em listas de marketing.</p>
-        <p>Este site não instala cookies de publicidade.</p>
-        <p>Você pode pedir acesso, correção ou exclusão dos seus dados, ou retirar o consentimento, escrevendo para {contato}. Não envie senhas, documentos ou dados de saúde pelo formulário.</p>
+        <p>O formulário pede nome, e-mail, empresa (opcional), serviço de interesse e mensagem. Usamos esses dados só para avaliar o seu pedido e responder a você. Fazemos isso com o consentimento que você dá ao marcar a caixa antes de enviar. Sem ele, não conseguimos receber o seu contato pelo formulário.</p>
+        <p>Quem responde por esses dados é a Temura. Para falar sobre eles, escreva para {contato}.</p>
+        <p>O seu contato chega à Temura por e-mail e fica na nossa caixa de entrada por 12 meses depois do último contato. No caminho, passa por duas empresas estrangeiras: a Netlify, que hospeda o site, e o Resend, que faz o envio. Por isso, os seus dados podem ser processados fora do Brasil, principalmente nos Estados Unidos. Para proteger o site contra abuso, a hospedagem também processa o seu endereço IP.</p>
+        <p>Não vendemos os seus dados nem usamos este formulário para colocar você em listas de marketing. Este site não instala cookies de publicidade.</p>
+        <p>A qualquer momento, você pode pedir: confirmação de que tratamos os seus dados, acesso, correção, anonimização, bloqueio ou exclusão, portabilidade, informação sobre com quem eles foram compartilhados e a retirada do consentimento. É só escrever para o e-mail acima. Você também pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD).</p>
+        <p>Não envie senhas, documentos ou dados de saúde pelo formulário.</p>
+        <p>Atualizado em dezembro de 2026.</p>
         <button className="botao" onClick={() => setPrivacy(false)}>Entendi <span className="seta" aria-hidden="true">✓</span></button>
       </dialog>
     </>
