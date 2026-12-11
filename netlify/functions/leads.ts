@@ -6,7 +6,7 @@ import { leadSchema } from '../../server/validation';
 //   CONTACT_TO_EMAIL    e-mail da Temura que recebe os contatos
 //   CONTACT_FROM_EMAIL  remetente; opcional até verificar o domínio no Resend
 const services: Record<string, string> = {
- web: 'Site ou landing page', ads: 'Tráfego pago', film: 'Fotos e vídeos', complete: 'Site e tráfego', talk: 'Ainda não sei'
+ web: 'Site ou landing page', ads: 'Tráfego pago', complete: 'Site e tráfego', talk: 'Ainda não sei'
 };
 const security: Record<string, string> = {
  'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin', 'Cache-Control': 'no-store'
