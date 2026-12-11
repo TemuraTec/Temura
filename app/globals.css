@@ -117,6 +117,7 @@
   .servico p { max-width:600px; }
   .servico p + p { margin-top:14px; }
   .destaque { font-weight:600; color:var(--titulo); }
+  .servico .nota { font-size:14px; opacity:.8; }
   .lista { list-style:none; margin:28px 0; max-width:600px; }
   .lista li { padding:12px 0; border-bottom:1px solid var(--linha); }
   .ficha { align-self:stretch; display:flex; flex-direction:column; justify-content:space-between; gap:40px; padding-left:clamp(20px,2.5vw,40px); border-left:1px solid var(--linha); }

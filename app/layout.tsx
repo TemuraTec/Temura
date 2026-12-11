@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
-const titulo = "Sites e tráfego pago para clínicas | Temura";
-const descricao = "Sites, landing pages e tráfego pago para clínicas médicas, odontológicas e consultórios de saúde. Conte sobre a sua clínica à Temura.";
-const aoCompartilhar = "Temura: sites e tráfego pago para clínicas";
+const titulo = "Temura — Sites e tráfego para profissionais de saúde";
+const descricao = "Há quem precise do que você faz. Sites e tráfego para clínicas e profissionais de saúde, e nada vai ao ar sem o seu sim.";
+const aoCompartilhar = "Temura — Sites e tráfego para profissionais de saúde";
 // Dados estruturados: quem somos e o que fazemos, para os buscadores.
 const dados = {
   "@context": "https://schema.org",
@@ -13,7 +13,7 @@ const dados = {
   image: "https://temuratec.com.br/v2/img/compartilhar-clinicas-1200x630.png",
   description: descricao,
   areaServed: "BR",
-  audience: { "@type": "Audience", audienceType: "Clínicas médicas, clínicas odontológicas e consultórios de saúde" },
+  audience: { "@type": "Audience", audienceType: "Clínicas e profissionais de saúde" },
   knowsAbout: ["Site para clínica", "Landing page para clínica", "Tráfego pago para clínicas", "Marketing para clínicas"],
 };
 export const metadata: Metadata = {
