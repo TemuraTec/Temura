@@ -26,13 +26,13 @@ export default function Page() {
   }, []);
   const [oculto, setOculto] = useState(true);
   useEffect(() => {
-    // o flutuante sai de cena enquanto o botão do topo ou o formulário estão na tela
+    // o flutuante sai de cena enquanto a primeira tela ou o formulário aparecem
     const naTela = new Set<Element>();
     const olho = new IntersectionObserver((es) => {
       es.forEach((e) => (e.isIntersecting ? naTela.add(e.target) : naTela.delete(e.target)));
       setOculto(naTela.size > 0);
     });
-    document.querySelectorAll(".hero .botao, #contato form").forEach((alvo) => olho.observe(alvo));
+    document.querySelectorAll(".hero, #contato form").forEach((alvo) => olho.observe(alvo));
     return () => olho.disconnect();
   }, []);
   useEffect(() => {
@@ -121,7 +121,7 @@ export default function Page() {
               <div className="rotulo">01 / A Temura</div>
             </div>
             <div>
-              <h2>Você aprendeu a cuidar de pessoas.<br />Nosso trabalho é cuidar do seu crescimento.</h2>
+              <h2>Você aprendeu a cuidar de pessoas.<br />Nosso trabalho é cuidar do seu&nbsp;crescimento.</h2>
               <div className="corpo">
                 <p>Você dedicou anos da sua vida a estudar, se especializar e oferecer o melhor atendimento possível. Mas ser excelente no que você faz e saber atrair novos pacientes são habilidades diferentes. E você não precisa dominar as duas.</p>
                 <p>Somos a Temura. Nascemos para cuidar daquilo que está além dos seus atendimentos. Usamos marketing e tecnologia para atrair novos pacientes, reduzir sua dependência de indicações e ajudar você a construir uma agenda mais previsível.</p>
@@ -134,7 +134,7 @@ export default function Page() {
         <section className="secao" id="servicos">
           <div className="conteudo">
             <div className="rotulo">02 / O que fazemos</div>
-            <h2 style={{ marginTop: 24 }}>Da primeira busca à primeira consulta.</h2>
+            <h2 style={{ marginTop: 24 }}>Da primeira busca à primeira&nbsp;consulta.</h2>
             <p className="abre">Atrair novos pacientes exige mais do que estar presente na internet. É preciso ser encontrado, transmitir confiança e facilitar o agendamento.</p>
             <p className="abre">Nossas soluções foram pensadas para atuar nessa jornada.</p>
       
@@ -209,7 +209,7 @@ export default function Page() {
           <div className="conteudo grade">
             <div><div className="rotulo">04 / Dúvidas</div></div>
             <div>
-              <h2>Antes da nossa primeira conversa.</h2>
+              <h2>Antes da nossa primeira&nbsp;conversa.</h2>
               <details><summary>Ainda não sei do que preciso para atrair mais pacientes. Vocês podem me ajudar?</summary><p>Sim. Você não precisa chegar até a Temura com a solução pronta. Primeiro entendemos seu momento profissional, seus objetivos e sua presença digital. A partir daí, identificamos oportunidades e recomendamos as soluções que fazem mais sentido para o seu crescimento.</p></details>
               <details><summary>A Temura atende apenas clínicas?</summary><p>Não. Trabalhamos tanto com profissionais de saúde que atuam de forma independente quanto com clínicas que desejam fortalecer sua presença digital e ampliar suas oportunidades de atendimento. Cada projeto considera a realidade e os objetivos de quem está por trás dele.</p></details>
               <details><summary>Como funciona o investimento em um projeto da Temura?</summary><p>O investimento depende da solução escolhida e do escopo do projeto. Depois de entender suas necessidades, apresentamos uma proposta adequada ao seu momento profissional.</p><p>Você recebe valores, prazos e entregas com clareza antes de qualquer contratação.</p></details>
@@ -217,9 +217,9 @@ export default function Page() {
               <details><summary>Como funciona o projeto do início à entrega?</summary><p>Começamos com um briefing para conhecer seu trabalho. Depois, realizamos uma reunião personalizada para apresentar as oportunidades que identificamos e recomendar a solução mais adequada.</p><p>Com a proposta aprovada, partimos para a execução. Você participa das decisões importantes e aprova os materiais antes da publicação.</p><p>Entender. Direcionar. Fazer acontecer.</p></details>
               <details><summary>Preciso ter fotos e textos prontos para começar?</summary><p>Não. Os textos do seu site são desenvolvidos por nós a partir das informações que você compartilha sobre sua trajetória, especialidades e forma de trabalhar.</p><p>Quanto às imagens, orientamos quais materiais serão necessários e avaliamos como aproveitar o que você já possui.</p></details>
               <details><summary>Já tenho um site ou campanhas rodando. Preciso começar do zero?</summary><p>Não necessariamente. Primeiro avaliamos o que já existe, identificamos o que funciona, o que pode melhorar e o que realmente precisa ser reconstruído.</p><p>Sempre que fizer sentido, aproveitamos sua estrutura atual e evoluímos a partir dela.</p></details>
-              <details><summary>Como ficam as regras de publicidade do meu conselho profissional?</summary><p>Entendemos que a comunicação na saúde exige responsabilidade e que cada profissão possui suas próprias normas de publicidade.</p><p>Consideramos essas particularidades durante o desenvolvimento do projeto e identificamos os pontos que precisam de revisão profissional.</p><p>Nada é publicado sem a sua aprovação.</p></details>
-              <details><summary>Como vou saber se meu investimento está gerando resultado?</summary><p>Antes de medir, definimos o que precisa melhorar.</p><p>Dependendo da solução contratada, acompanhamos indicadores como visitas ao site, contatos gerados, conversões e custo por oportunidade de atendimento.</p><p>Nosso objetivo é que você consiga compreender o desempenho do seu investimento, e não apenas receber números de alcance e cliques.</p></details>
-              <details><summary>Vocês garantem que terei mais pacientes?</summary><p>Não é possível garantir um número de novos pacientes. Os resultados dependem de fatores como especialidade, demanda, localização, investimento e processo de atendimento.</p><p>Nosso compromisso é desenvolver uma estratégia responsável, tomar decisões orientadas por dados e trabalhar para ampliar suas oportunidades de crescimento.</p><p>Não prometemos resultados fáceis. Trabalhamos para construir resultados reais.</p></details>
+              <details><summary>Como ficam as regras de publicidade do meu conselho&nbsp;profissional?</summary><p>Entendemos que a comunicação na saúde exige responsabilidade e que cada profissão possui suas próprias normas de publicidade.</p><p>Consideramos essas particularidades durante o desenvolvimento do projeto e identificamos os pontos que precisam de revisão profissional.</p><p>Nada é publicado sem a sua aprovação.</p></details>
+              <details><summary>Como vou saber se meu investimento está gerando&nbsp;resultado?</summary><p>Antes de medir, definimos o que precisa melhorar.</p><p>Dependendo da solução contratada, acompanhamos indicadores como visitas ao site, contatos gerados, conversões e custo por oportunidade de atendimento.</p><p>Nosso objetivo é que você consiga compreender o desempenho do seu investimento, e não apenas receber números de alcance e cliques.</p></details>
+              <details><summary>Vocês garantem que terei mais&nbsp;pacientes?</summary><p>Não é possível garantir um número de novos pacientes. Os resultados dependem de fatores como especialidade, demanda, localização, investimento e processo de atendimento.</p><p>Nosso compromisso é desenvolver uma estratégia responsável, tomar decisões orientadas por dados e trabalhar para ampliar suas oportunidades de crescimento.</p><p>Não prometemos resultados fáceis. Trabalhamos para construir resultados reais.</p></details>
             </div>
           </div>
         </section>

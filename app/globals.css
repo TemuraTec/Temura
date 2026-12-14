@@ -296,3 +296,19 @@ footer nav { display:flex; flex-wrap:wrap; gap:8px 22px; font-size:15px; }
 footer nav a { display:inline; }
 @media (max-width:860px) { footer nav a:not(.conversar) { display:inline; } }
 .hero .chamada { text-wrap:balance; max-width:17em; }
+
+/* celular: sem palavra sozinha no fim da linha e sem estouro lateral */
+p, li, summary, label { text-wrap:pretty; }
+h2, h3, .rotulo, .ficha strong, .botao, .saber, .destaque, .passos strong, .hero .chamada { text-wrap:balance; }
+.saber { white-space:normal; }
+.saber .seta { flex:none; }
+@media (max-width:600px) {
+  .botao { font-size:17px; gap:12px; padding-left:22px; line-height:1.3; }
+}
+@media (max-width:360px) {
+  header { gap:10px; }
+  .marca { font-size:22px; gap:6px; } .marca img { height:28px; }
+  .conversar { gap:8px; } .conversar span:first-child { font-size:13px; }
+  .conversar .seta { width:30px; height:30px; }
+  .botao { font-size:16px; padding-left:18px; }
+}
