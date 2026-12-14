@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
-const titulo = "Temura — Sites e tráfego para profissionais de saúde";
-const descricao = "Há quem precise do que você faz. Sites e tráfego para clínicas e profissionais de saúde, e nada vai ao ar sem o seu sim.";
-const aoCompartilhar = "Temura — Sites e tráfego para profissionais de saúde";
+const titulo = "Temura | Marketing e tecnologia para profissionais de saúde";
+const descricao = "Sites e tráfego pago para clínicas e profissionais de saúde. Atraia novos pacientes, fortaleça sua presença digital e construa uma agenda mais previsível.";
+const aoCompartilhar = titulo;
 // Dados estruturados: quem somos e o que fazemos, para os buscadores.
 const dados = {
   "@context": "https://schema.org",

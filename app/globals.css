@@ -285,3 +285,14 @@
   letter-spacing: -.022em; color: var(--titulo); text-shadow: 0 2px 26px rgba(0,0,0,.75);
 }
 .manifesto .botao { margin-top:36px; }
+
+/* copy de 14/12: título do topo mais longo, passos com texto e rodapé com links */
+.hero .chamada { font-size:clamp(30px,5vw,72px); }
+.passos p + p { margin-top:10px; }
+.servico .lista { margin-top:24px; }
+form p.inteiro { font-size:14px; opacity:.8; margin-top:-8px; }
+footer p { flex:1 1 260px; max-width:360px; font-size:15px; }
+footer nav { display:flex; flex-wrap:wrap; gap:8px 22px; font-size:15px; }
+footer nav a { display:inline; }
+@media (max-width:860px) { footer nav a:not(.conversar) { display:inline; } }
+.hero .chamada { text-wrap:balance; max-width:17em; }

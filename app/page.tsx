@@ -54,6 +54,8 @@ export default function Page() {
           name: data.get("name"),
           email: data.get("email"),
           company: data.get("company"),
+          profession: data.get("profession"),
+          whatsapp: data.get("whatsapp"),
           service: data.get("service"),
           message: data.get("message"),
           consent: data.get("consent") === "on",
@@ -92,8 +94,9 @@ export default function Page() {
         <a className="marca" href="#conteudo" aria-label="Temura, início"><img src="/brand/temura-simbolo-branco.png" alt="" /><span>temura<sup>®</sup></span></a>
         <nav aria-label="Principal">
           <a href="#estudio">A Temura</a>
-          <a href="#servicos">Serviços</a>
+          <a href="#servicos">O que fazemos</a>
           <a href="#processo">Como funciona</a>
+          <a href="#duvidas">Dúvidas</a>
           <a className="conversar" href="#contato"><span>Vamos conversar</span><span className="seta" aria-hidden="true">↗&#xFE0E;</span></a>
         </nav>
       </header>
@@ -103,10 +106,10 @@ export default function Page() {
           <img className="poca poca-topo" data-oleo="topo" data-sem="11" src="/v2/img/poca-hero-topo.webp" alt="" width="900" height="720" />
           <img className="poca poca-base" data-oleo="base" data-sem="47" src="/v2/img/poca-hero-base.webp" alt="" width="1600" height="520" />
           <div className="conteudo">
-            <h1 className="rotulo">Sites e tráfego para clínicas e profissionais de saúde</h1>
-            <div className="chamada">Você cuida de pessoas.<br />Mas elas conseguem<br />te encontrar?</div>
-            <p>Criamos seu site e suas campanhas para que seu trabalho apareça e seja entendido.</p>
-            <a className="botao" href="#contato">Vamos conversar <span className="seta" aria-hidden="true">↗&#xFE0E;</span></a>
+            <h1 className="rotulo">Marketing e tecnologia para fazer crescer quem cuida de pessoas.</h1>
+            <div className="chamada">Que os horários livres na sua agenda sejam uma escolha, não uma necessidade.</div>
+            <p>Criamos sites e campanhas para atrair novos pacientes, enquanto você se dedica ao que faz de melhor: transformar vidas.</p>
+            <a className="botao" href="#contato">Vamos construir o seu crescimento <span className="seta" aria-hidden="true">↗&#xFE0E;</span></a>
           </div>
           <div className="rotulo contador" aria-hidden="true">01 — 05</div>
         </section>
@@ -118,59 +121,59 @@ export default function Page() {
               <div className="rotulo">01 / A Temura</div>
             </div>
             <div>
-              <h2>Não basta ser excelente.<br />É preciso ser visto.</h2>
+              <h2>Você aprendeu a cuidar de pessoas.<br />Nosso trabalho é cuidar do seu crescimento.</h2>
               <div className="corpo">
-                <p>Dominar o que se faz leva anos. Mostrar isso em poucas palavras é outro desafio.</p>
-                <p>Você tem um conhecimento que transforma vidas. Nós encontramos as palavras e o design que ajudam essas vidas a chegar até você.</p>
+                <p>Você dedicou anos da sua vida a estudar, se especializar e oferecer o melhor atendimento possível. Mas ser excelente no que você faz e saber atrair novos pacientes são habilidades diferentes. E você não precisa dominar as duas.</p>
+                <p>Somos a Temura. Nascemos para cuidar daquilo que está além dos seus atendimentos. Usamos marketing e tecnologia para atrair novos pacientes, reduzir sua dependência de indicações e ajudar você a construir uma agenda mais previsível.</p>
               </div>
-              <div className="rotulo fecho">Sua excelência, bem apresentada. Esse é o trabalho da Temura.</div>
-              <a className="saber" href="#contato"><span>Vamos conversar</span><span className="seta" aria-hidden="true">↗&#xFE0E;</span></a>
+              <div className="rotulo fecho">Acreditamos que quem dedica a vida a cuidar de pessoas também merece crescer.</div>
             </div>
           </div>
         </section>
       
         <section className="secao" id="servicos">
           <div className="conteudo">
-            <div className="rotulo">02 / Serviços</div>
-            <h2 style={{ marginTop: 24 }}>Há quem precise do que você faz.</h2>
-            <p className="abre">E essa pessoa pode estar procurando agora, sem saber que você existe.</p>
-            <p className="abre">A Temura constrói a ponte, com um site que apresenta seu trabalho e campanhas que levam até ele.</p>
-            <p className="abre destaque">Você é a solução. Nós somos a ponte.</p>
+            <div className="rotulo">02 / O que fazemos</div>
+            <h2 style={{ marginTop: 24 }}>Da primeira busca à primeira consulta.</h2>
+            <p className="abre">Atrair novos pacientes exige mais do que estar presente na internet. É preciso ser encontrado, transmitir confiança e facilitar o agendamento.</p>
+            <p className="abre">Nossas soluções foram pensadas para atuar nessa jornada.</p>
       
             <article className="servico embaixo">
               <img className="poca poca-dir poca-servico embaixo" data-oleo="dir" data-sem="63" src="/v2/img/poca-secao-dir.webp" alt="" width="760" height="620" loading="lazy" />
               <div>
-                <div className="rotulo">/01 · Sites</div>
-                <h3>Seu site precisa trabalhar por você.</h3>
-                <p>Ele não existe só para expor o que você faz.</p>
-                <p>Foi feito para transformar visita em interesse, interesse em confiança e confiança em conversa.</p>
-                <p className="destaque">Você conta, nós escrevemos, e você aprova.</p>
-                <ul className="lista"><li>Texto escrito por nós</li><li>Design com a sua identidade</li><li>Contato em um clique</li><li>Funciona bem no celular</li></ul>
-                <a className="saber" href="#contato"><span>Vamos conversar</span><span className="seta" aria-hidden="true">↗&#xFE0E;</span></a>
+                <div className="rotulo">/01 — Sites &amp; Landing Pages · Confiança que converte</div>
+                <h3>Sites &amp; Landing Pages.</h3>
+                <p className="destaque">Seu site precisa trabalhar por você.</p>
+                <p>Enquanto você atende seus pacientes, seu site pode apresentar seu trabalho, transmitir confiança, esclarecer dúvidas e facilitar novos agendamentos.</p>
+                <p>Por isso, cada página que desenvolvemos vai além da estética. Pensamos estrategicamente em como transformar visitas em confiança, confiança em contato e contato em oportunidades de atendimento.</p>
+                <p>Um site é um investimento no seu crescimento. E investimento precisa gerar retorno.</p>
+                <ul className="lista"><li>Textos estratégicos</li><li>Design personalizado</li><li>Experiência mobile</li><li>Estratégia de conversão</li></ul>
+                <a className="saber" href="#contato"><span>Quero um site que trabalhe por mim</span><span className="seta" aria-hidden="true">↗&#xFE0E;</span></a>
               </div>
               <aside className="ficha">
-                <div className="rotulo">Sites</div>
-                <div><strong>Confiança começa antes da conversa.</strong></div>
-                <div className="rotulo">Temura / 01</div>
+                <div className="rotulo">temura · A primeira impressão importa.</div>
+                <div><strong>A confiança começa antes da consulta.</strong></div>
+                <div className="rotulo">Presença digital · Temura / 01</div>
               </aside>
             </article>
       
             <article className="servico em-cima">
               <img className="poca poca-dir poca-servico em-cima" data-oleo="dir" data-sem="197" src="/v2/img/poca-secao-dir.webp" alt="" width="760" height="620" loading="lazy" />
               <div>
-                <div className="rotulo">/02 · Tráfego pago</div>
-                <h3>Não espere que te encontrem por acaso.</h3>
-                <p>Seu site mostra quem você é. Mas as pessoas precisam chegar até ele.</p>
-                <p>Com o tráfego, apresentamos seu trabalho a quem pode precisar dele.</p>
-                <p className="destaque">O site apresenta. O tráfego leva até ele.</p>
-                <p className="nota">Cada anúncio respeita os limites da publicidade em saúde. Resultados variam e não são garantidos.</p>
-                <ul className="lista"><li>Anúncios no Google e na Meta</li><li>Público definido com você</li><li>Números às claras</li></ul>
-                <a className="saber" href="#contato"><span>Vamos conversar</span><span className="seta" aria-hidden="true">↗&#xFE0E;</span></a>
+                <div className="rotulo">/02 — Tráfego pago · Visibilidade que gera demanda</div>
+                <h3>Tráfego pago.</h3>
+                <p className="destaque">Não espere que te encontrem por acaso.</p>
+                <p>Indicações são valiosas, mas depender exclusivamente delas significa ter pouco controle sobre a chegada de novos pacientes.</p>
+                <p>Todos os dias, pessoas procuram por profissionais de saúde. Criamos campanhas estratégicas para que essas pessoas encontrem o seu trabalho.</p>
+                <p>Acompanhamos os dados e otimizamos seu investimento para ajudar você a construir uma agenda mais previsível, respeitando as particularidades da publicidade em saúde.</p>
+                <p>Não queremos apenas que mais pessoas vejam você. Queremos que mais pessoas tenham a oportunidade de chegar até você.</p>
+                <ul className="lista"><li>Google &amp; Meta Ads</li><li>Otimização de investimento</li><li>Análise de resultados</li><li>Publicidade responsável</li></ul>
+                <a className="saber" href="#contato"><span>Quero atrair mais pacientes</span><span className="seta" aria-hidden="true">↗&#xFE0E;</span></a>
               </div>
               <aside className="ficha">
-                <div className="rotulo">Tráfego pago</div>
-                <div><strong>Alcance com cuidado.</strong></div>
-                <div className="rotulo">Temura / 02</div>
+                <div className="rotulo">temura · Visibilidade com propósito.</div>
+                <div><strong>Seu próximo paciente pode estar procurando por você agora.</strong></div>
+                <div className="rotulo">Performance · Temura / 02</div>
               </aside>
             </article>
           </div>
@@ -179,41 +182,44 @@ export default function Page() {
         <section className="secao" id="processo">
           <img className="poca poca-esq" data-oleo="esq" data-sem="83" src="/v2/img/poca-secao.webp" alt="" width="760" height="620" loading="lazy" />
           <div className="conteudo">
-            <div className="rotulo">03 / Como funciona</div>
-            <h2 style={{ marginTop: 24 }}>Começa com uma conversa.<br />Vai ao ar com o seu sim.</h2>
-            <p className="abre">Entre os dois, o trabalho é nosso.</p>
+            <div className="rotulo">03 / Como funciona · Entender. Direcionar. Fazer acontecer.</div>
+            <h2 style={{ marginTop: 24 }}>Antes de fazer,<br />a gente entende você.</h2>
+            <p className="abre">Cada profissional tem sua trajetória, seus objetivos e seus desafios. Por isso, nosso trabalho não começa oferecendo uma solução pronta.</p>
+            <p className="abre">Começa conhecendo você.</p>
             <ol className="passos">
-              <li><div className="rotulo">01</div><h3>Conversa.</h3><p>Conhecemos você e o seu trabalho.</p></li>
-              <li><div className="rotulo">02</div><h3>Criação.</h3><p>Textos, design e campanhas.</p></li>
-              <li><div className="rotulo">03</div><h3>Aprovação.</h3><p>Você revisa, e publicamos.</p></li>
+              <li><div className="rotulo">01</div><h3>Entender</h3><p><strong>Seu trabalho, seu momento, seus objetivos.</strong></p><p>Começamos com um briefing para conhecer sua atuação profissional, suas especialidades, sua rotina e os desafios que você enfrenta para crescer.</p><p>Queremos entender não apenas o que você faz, mas também onde deseja chegar.</p></li>
+              <li><div className="rotulo">02</div><h3>Direcionar</h3><p><strong>Nem todo profissional precisa da mesma solução.</strong></p><p>A partir do que conhecemos sobre você, preparamos uma reunião personalizada para apresentar oportunidades, discutir estratégias e recomendar as soluções que fazem sentido para o seu momento profissional.</p><p>Você não precisa contratar tudo. Precisa contratar o que realmente faz sentido para você.</p></li>
+              <li><div className="rotulo">03</div><h3>Fazer acontecer</h3><p><strong>É hora de transformar estratégia em ação.</strong></p><p>Com a proposta aprovada, começamos a desenvolver seu projeto. Cuidamos da execução das soluções contratadas, mantendo você informado e participando das decisões importantes.</p><p>Você conhece, revisa e aprova o que será publicado.</p></li>
             </ol>
-            <p className="abre destaque">Você não precisa entender de internet para estar nela.</p>
-            <a className="saber" href="#contato"><span>Vamos conversar</span><span className="seta" aria-hidden="true">↗&#xFE0E;</span></a>
+            <p className="abre destaque">Você não precisa se tornar especialista em marketing e tecnologia. É para isso que estamos aqui.</p>
           </div>
         </section>
       
         <section className="secao manifesto">
           <img className="poca poca-dir" data-oleo="dir" data-sem="101" src="/v2/img/poca-secao-dir.webp" alt="" width="760" height="620" loading="lazy" />
           <div className="conteudo">
-            <h2>O herói aqui é você.</h2>
-            <p>Nós construímos a ponte, sem promessa fácil.</p>
-            <a className="botao" href="#contato">Vamos conversar <span className="seta" aria-hidden="true">↗&#xFE0E;</span></a>
+            <div className="rotulo">Mais tempo para o que realmente importa.</div>
+            <h2>Sua energia deve estar em transformar vidas.<br />A nossa, em fazer você crescer.</h2>
+            <a className="botao" href="#contato">Vamos construir o seu crescimento <span className="seta" aria-hidden="true">↗&#xFE0E;</span></a>
           </div>
         </section>
       
         <section className="secao" id="duvidas">
           <img className="poca poca-esq" data-oleo="esq" data-sem="131" src="/v2/img/poca-secao.webp" alt="" width="760" height="620" loading="lazy" />
           <div className="conteudo grade">
-            <div><div className="rotulo">04 / Perguntas frequentes</div></div>
+            <div><div className="rotulo">04 / Dúvidas</div></div>
             <div>
               <h2>Antes da nossa primeira conversa.</h2>
-              <details><summary>Posso contratar apenas um serviço?</summary><p>Sim. Pode ser só o site ou só o tráfego. Juntos, eles completam a ponte: o site apresenta, e o tráfego leva até ele.</p></details>
-              <details><summary>Como funciona o orçamento?</summary><p>Começa com uma conversa. Depois você recebe uma proposta com o que será entregue, o prazo e o valor.</p></details>
-              <details><summary>Ainda não tenho fotos ou textos. Podemos começar?</summary><p>Sim. Os textos do site são com a gente, e você aprova. Não fazemos fotos nem vídeos, então combinamos com você as imagens.</p></details>
-              <details><summary>O site vai funcionar no celular?</summary><p>Sim. Funciona bem no celular, no tablet e no computador.</p></details>
-              <details><summary>E as regras do meu conselho?</summary><p>Cada profissão tem regras próprias de publicidade. Avisamos o que precisa de conferência, e nada vai ao ar sem o seu sim.</p></details>
-              <details><summary>Vocês garantem mais pacientes?</summary><p>Não. Ninguém pode garantir isso. Nós construímos a ponte e, no tráfego, mostramos os números às claras.</p></details>
-              <a className="saber" href="#contato"><span>Vamos conversar</span><span className="seta" aria-hidden="true">↗&#xFE0E;</span></a>
+              <details><summary>Ainda não sei do que preciso para atrair mais pacientes. Vocês podem me ajudar?</summary><p>Sim. Você não precisa chegar até a Temura com a solução pronta. Primeiro entendemos seu momento profissional, seus objetivos e sua presença digital. A partir daí, identificamos oportunidades e recomendamos as soluções que fazem mais sentido para o seu crescimento.</p></details>
+              <details><summary>A Temura atende apenas clínicas?</summary><p>Não. Trabalhamos tanto com profissionais de saúde que atuam de forma independente quanto com clínicas que desejam fortalecer sua presença digital e ampliar suas oportunidades de atendimento. Cada projeto considera a realidade e os objetivos de quem está por trás dele.</p></details>
+              <details><summary>Como funciona o investimento em um projeto da Temura?</summary><p>O investimento depende da solução escolhida e do escopo do projeto. Depois de entender suas necessidades, apresentamos uma proposta adequada ao seu momento profissional.</p><p>Você recebe valores, prazos e entregas com clareza antes de qualquer contratação.</p></details>
+              <details><summary>Posso contratar apenas um dos serviços?</summary><p>Sim. Você pode contratar somente o desenvolvimento de um site, a gestão de tráfego pago ou combinar as duas soluções.</p><p>Não acreditamos que todo profissional precise de tudo ao mesmo tempo. Nossa recomendação considera o que faz sentido para você agora.</p></details>
+              <details><summary>Como funciona o projeto do início à entrega?</summary><p>Começamos com um briefing para conhecer seu trabalho. Depois, realizamos uma reunião personalizada para apresentar as oportunidades que identificamos e recomendar a solução mais adequada.</p><p>Com a proposta aprovada, partimos para a execução. Você participa das decisões importantes e aprova os materiais antes da publicação.</p><p>Entender. Direcionar. Fazer acontecer.</p></details>
+              <details><summary>Preciso ter fotos e textos prontos para começar?</summary><p>Não. Os textos do seu site são desenvolvidos por nós a partir das informações que você compartilha sobre sua trajetória, especialidades e forma de trabalhar.</p><p>Quanto às imagens, orientamos quais materiais serão necessários e avaliamos como aproveitar o que você já possui.</p></details>
+              <details><summary>Já tenho um site ou campanhas rodando. Preciso começar do zero?</summary><p>Não necessariamente. Primeiro avaliamos o que já existe, identificamos o que funciona, o que pode melhorar e o que realmente precisa ser reconstruído.</p><p>Sempre que fizer sentido, aproveitamos sua estrutura atual e evoluímos a partir dela.</p></details>
+              <details><summary>Como ficam as regras de publicidade do meu conselho profissional?</summary><p>Entendemos que a comunicação na saúde exige responsabilidade e que cada profissão possui suas próprias normas de publicidade.</p><p>Consideramos essas particularidades durante o desenvolvimento do projeto e identificamos os pontos que precisam de revisão profissional.</p><p>Nada é publicado sem a sua aprovação.</p></details>
+              <details><summary>Como vou saber se meu investimento está gerando resultado?</summary><p>Antes de medir, definimos o que precisa melhorar.</p><p>Dependendo da solução contratada, acompanhamos indicadores como visitas ao site, contatos gerados, conversões e custo por oportunidade de atendimento.</p><p>Nosso objetivo é que você consiga compreender o desempenho do seu investimento, e não apenas receber números de alcance e cliques.</p></details>
+              <details><summary>Vocês garantem que terei mais pacientes?</summary><p>Não é possível garantir um número de novos pacientes. Os resultados dependem de fatores como especialidade, demanda, localização, investimento e processo de atendimento.</p><p>Nosso compromisso é desenvolver uma estratégia responsável, tomar decisões orientadas por dados e trabalhar para ampliar suas oportunidades de crescimento.</p><p>Não prometemos resultados fáceis. Trabalhamos para construir resultados reais.</p></details>
             </div>
           </div>
         </section>
@@ -226,33 +232,39 @@ export default function Page() {
               <div className="rotulo">05 / Contato</div>
             </div>
             <div>
-              <h2>Vamos construir a sua ponte?</h2>
-              <p className="abre">Conte sobre o seu trabalho. Essa conversa é o primeiro passo.</p>
+              <div className="rotulo">Todo crescimento começa com um primeiro passo.</div>
+              <h2 style={{ marginTop: 24 }}>Até onde você quer chegar?</h2>
+              <p className="abre">Queremos conhecer sua trajetória, entender seu momento profissional e descobrir como o marketing e a tecnologia podem ajudar você a alcançar seus objetivos.</p>
+              <p className="abre">Seja para atrair novos pacientes, fortalecer sua presença digital ou construir uma agenda mais previsível, essa conversa é o nosso ponto de partida.</p>
+              <p className="abre">Você não precisa ter todas as respostas. Vamos encontrar a direção juntos.</p>
               
               <form onSubmit={submit}>
-                <label>Seu nome *<input name="name" autoComplete="name" required minLength={2} maxLength={100} /></label>
-                <label>Clínica ou consultório<input name="company" autoComplete="organization" maxLength={120} /></label>
-                <label>E-mail *<input type="email" name="email" autoComplete="email" required maxLength={254} /></label>
-                <label>O que você procura? *
+                <label>Seu nome *<input name="name" autoComplete="name" placeholder="Como podemos chamar você?" required minLength={2} maxLength={100} /></label>
+                <label>Sua profissão ou especialidade *<input name="profession" placeholder="Sua área da saúde" required minLength={2} maxLength={120} /></label>
+                <label>Clínica ou consultório<input name="company" autoComplete="organization" placeholder="Se aplicável" maxLength={120} /></label>
+                <label>WhatsApp *<input type="tel" name="whatsapp" autoComplete="tel" inputMode="tel" placeholder="DDD + número" required minLength={10} maxLength={20} pattern="[0-9 ()+\-]{10,20}" /></label>
+                <label>E-mail *<input type="email" name="email" autoComplete="email" placeholder="Seu melhor e-mail" required maxLength={254} /></label>
+                <label>O que você está buscando? *
                   <select name="service" required defaultValue="">
                     <option value="" disabled>Selecione</option>
-                    <option value="web">Site ou landing page</option>
+                    <option value="web">Desenvolvimento de site</option>
                     <option value="ads">Tráfego pago</option>
-                    <option value="complete">Site e tráfego</option>
-                    <option value="talk">Ainda não sei</option>
+                    <option value="complete">Site e tráfego pago</option>
+                    <option value="talk">Ainda não sei. Preciso de orientação.</option>
                   </select>
                 </label>
-                <label className="inteiro">Conte um pouco (não inclua dados de pacientes) *<textarea name="message" required minLength={10} maxLength={3000} /></label>
+                <label className="inteiro">Conte um pouco sobre seu momento profissional *<textarea name="message" placeholder="Seus desafios, objetivos e o que gostaria de construir. Não inclua dados de pacientes." required minLength={10} maxLength={3000} /></label>
+                <p className="inteiro">Não inclua informações ou dados pessoais de pacientes.</p>
                 <label className="armadilha" aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
                 <label className="inteiro aceite"><input type="checkbox" name="consent" required /><span>Concordo com o uso dos meus dados para responder a este contato, conforme o <button type="button" className="elo" onClick={() => setPrivacy(true)}>aviso de privacidade</button>.</span></label>
                 <div className="inteiro">
                   <button className="botao" type="submit" disabled={status === "sending" || status === "success"}>
-                    {status === "sending" ? "Enviando" : status === "success" ? "Mensagem recebida" : "Vamos conversar"} <span className="seta" aria-hidden="true">↗&#xFE0E;</span>
+                    {status === "sending" ? "Enviando" : status === "success" ? "Mensagem recebida" : "Quero dar o primeiro passo"} <span className="seta" aria-hidden="true">↗&#xFE0E;</span>
                   </button>
                 </div>
                 <div className="inteiro retorno" aria-live="polite">
                   {status === "success"
-                    ? "Obrigado pelo contato! Sua mensagem foi registrada para a Temura retornar pelo e-mail informado."
+                    ? "Obrigado pelo contato! Sua mensagem foi registrada para a Temura retornar pelos contatos informados."
                     : status === "error" ? message : ""}
                 </div>
               </form>
@@ -261,9 +273,16 @@ export default function Page() {
           </div>
           <footer>
             <a className="marca" href="#conteudo" aria-label="Temura, início"><img src="/brand/temura-simbolo-branco.png" alt="" /><span>temura<sup>®</sup></span></a>
-            <div className="rotulo">© {new Date().getFullYear()} Temura. Ideias em movimento.</div>
-            <div className="rotulo"><button type="button" className="elo" onClick={() => setPrivacy(true)}>Privacidade</button></div>
-            <div className="rotulo">Feito com intenção. No Brasil.</div>
+            <p>Marketing e tecnologia para fazer crescer quem cuida de pessoas.</p>
+            <nav aria-label="Rodapé">
+              <a href="#estudio">A Temura</a>
+              <a href="#servicos">O que fazemos</a>
+              <a href="#processo">Como funciona</a>
+              <a href="#duvidas">Dúvidas</a>
+              <a href="#contato">Contato</a>
+              <button type="button" className="elo" onClick={() => setPrivacy(true)}>Política de privacidade</button>
+            </nav>
+            <div className="rotulo">© {new Date().getFullYear()} Temura.</div>
           </footer>
         </section>
       </main>
@@ -281,7 +300,7 @@ export default function Page() {
         <button className="fechar" autoFocus onClick={() => setPrivacy(false)} aria-label="Fechar aviso de privacidade">×</button>
         <span className="rotulo">TEMURA / PRIVACIDADE</span>
         <h2 id="privacy-title">Seu contato,<br />com cuidado.</h2>
-        <p>O formulário pede nome, e-mail, empresa (opcional), serviço de interesse e mensagem. Usamos esses dados só para avaliar o seu pedido e responder a você. Fazemos isso com o consentimento que você dá ao marcar a caixa antes de enviar. Sem ele, não conseguimos receber o seu contato pelo formulário.</p>
+        <p>O formulário pede nome, profissão ou especialidade, WhatsApp, e-mail, empresa (opcional), serviço de interesse e mensagem. Usamos esses dados só para avaliar o seu pedido e responder a você. Fazemos isso com o consentimento que você dá ao marcar a caixa antes de enviar. Sem ele, não conseguimos receber o seu contato pelo formulário.</p>
         <p>Quem responde por esses dados é a Temura. Para falar sobre eles, escreva para {contato}.</p>
         <p>O seu contato chega à Temura por e-mail e fica na nossa caixa de entrada por 12 meses depois do último contato. No caminho, passa por duas empresas estrangeiras: a Netlify, que hospeda o site, e o Resend, que faz o envio. Por isso, os seus dados podem ser processados fora do Brasil, principalmente nos Estados Unidos. Para proteger o site contra abuso, a hospedagem também processa o seu endereço IP.</p>
         <p>Não vendemos os seus dados nem usamos este formulário para colocar você em listas de marketing. Este site não instala cookies de publicidade.</p>

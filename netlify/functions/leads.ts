@@ -6,7 +6,7 @@ import { leadSchema } from '../../server/validation';
 //   CONTACT_TO_EMAIL    e-mail da Temura que recebe os contatos
 //   CONTACT_FROM_EMAIL  remetente; opcional até verificar o domínio no Resend
 const services: Record<string, string> = {
- web: 'Site ou landing page', ads: 'Tráfego pago', complete: 'Site e tráfego', talk: 'Ainda não sei'
+ web: 'Desenvolvimento de site', ads: 'Tráfego pago', complete: 'Site e tráfego pago', talk: 'Ainda não sei. Preciso de orientação.'
 };
 const security: Record<string, string> = {
  'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin', 'Cache-Control': 'no-store'
@@ -35,7 +35,7 @@ export default async (request: Request) => {
  const apiKey = process.env.RESEND_API_KEY; const to = process.env.CONTACT_TO_EMAIL;
  if (!apiKey || !to) { console.error('RESEND_API_KEY ou CONTACT_TO_EMAIL não configurados'); return json({ error: 'O formulário está temporariamente indisponível. Tente novamente em instantes.' }, 503); }
  const service = services[d.service];
- const rows: [string, string][] = [['Nome', d.name], ['E-mail', d.email], ['Clínica ou consultório', d.company || '—'], ['Serviço', service]];
+ const rows: [string, string][] = [['Nome', d.name], ['Profissão ou especialidade', d.profession], ['WhatsApp', d.whatsapp], ['E-mail', d.email], ['Clínica ou consultório', d.company || '—'], ['Serviço', service]];
  const html = `<h2>Novo contato pelo site</h2><table cellpadding="6">${rows.map(([k, v]) => `<tr><td><strong>${k}</strong></td><td>${escape(v)}</td></tr>`).join('')}</table><h3>Mensagem</h3><p style="white-space:pre-wrap">${escape(d.message)}</p>`;
  const text = `${rows.map(([k, v]) => `${k}: ${v}`).join('\n')}\n\nMensagem:\n${d.message}`;
 
