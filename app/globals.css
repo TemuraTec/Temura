@@ -453,3 +453,9 @@ dialog.janela-projeto[open]::backdrop { animation:aparece .35s ease; }
   .projeto, .projeto:hover { transform:none; transition:none; }
   dialog.janela-projeto[open]::backdrop { animation:none; }
 }
+
+/* copy V3.0: FAQ com fecho em destaque e rodapé com redes */
+details p.destaque { color:var(--titulo); }
+footer .redes { align-items:center; gap:8px 18px; }
+footer .redes .rotulo { font-size:11px; }
+.rodape-fim { flex:1 0 100%; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px 24px; padding-top:20px; border-top:1px solid var(--linha); font-size:14px; }
