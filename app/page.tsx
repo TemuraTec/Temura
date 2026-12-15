@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState, type FormEvent, type PointerEvent as PEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type PointerEvent as PEvent } from "react";
 
 // E-mail do aviso de privacidade: definir NEXT_PUBLIC_CONTACT_EMAIL no painel do Netlify.
 const contato = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "[e-mail de contato]";
@@ -110,6 +110,36 @@ export default function Page() {
   }
   // menu do celular e do tablet: some ao rolar para baixo e volta ao rolar para cima
   const [menu, setMenu] = useState(false);
+  // o botão redondo "derrete" até virar a janela do menu (e volta a ser gota ao fechar)
+  const menuAntes = useRef(false);
+  useLayoutEffect(() => {
+    const el = menuLista.current;
+    const antes = menuAntes.current;
+    menuAntes.current = menu;
+    if (!el || antes === menu || semMovimento() || !window.matchMedia("(max-width:600px)").matches) return;
+    const w = el.offsetWidth;
+    const h = el.offsetHeight;
+    // contorno com os mesmos comandos em todas as etapas, para o navegador conseguir misturar uma forma na outra
+    const forma = (x0: number, y1: number, rt: number, rb: number, gota: number, x1 = w, y0 = 0) => {
+      const k = 0.5523;
+      const mx = (x0 + x1) / 2;
+      const meio = (x1 - rb - mx) / 2;
+      return `path("M ${x0 + rt} ${y0} L ${x1 - rt} ${y0} C ${x1 - rt + rt * k} ${y0} ${x1} ${y0 + rt - rt * k} ${x1} ${y0 + rt} L ${x1} ${y1 - rb} C ${x1} ${y1 - rb + rb * k} ${x1 - rb + rb * k} ${y1} ${x1 - rb} ${y1} C ${x1 - rb - meio} ${y1} ${mx + meio} ${y1 + gota} ${mx} ${y1 + gota} C ${mx - meio} ${y1 + gota} ${x0 + rb + meio} ${y1} ${x0 + rb} ${y1} C ${x0 + rb - rb * k} ${y1} ${x0} ${y1 - rb + rb * k} ${x0} ${y1 - rb} L ${x0} ${y0 + rt} C ${x0} ${y0 + rt - rt * k} ${x0 + rt - rt * k} ${y0} ${x0 + rt} ${y0} Z")`;
+    };
+    const etapas = [
+      { clipPath: forma(w - 48, 48, 24, 24, 0), offset: 0 },
+      { clipPath: forma(w - 50, h * 0.3, 24, 25, 28), offset: 0.3 },
+      { clipPath: forma(w * 0.38, h * 0.62, 26, 40, 34), offset: 0.58 },
+      { clipPath: forma(-3, h + 5, 28, 30, -8), offset: 0.82 },
+      { clipPath: forma(0, h, 28, 28, 0), offset: 1 },
+    ];
+    if (menu) {
+      el.animate(etapas, { duration: 680, easing: "cubic-bezier(.35,.6,.25,1)" });
+    } else {
+      el.classList.add("fechando");
+      el.animate([...etapas].reverse().map((e, i, t) => ({ ...e, offset: 1 - t[i].offset })), { duration: 560, easing: "cubic-bezier(.55,0,.6,.6)", delay: 90 }).onfinish = () => el.classList.remove("fechando");
+    }
+  }, [menu]);
   const [recolhido, setRecolhido] = useState(false);
   const menuBotao = useRef<HTMLButtonElement>(null);
   const menuLista = useRef<HTMLElement>(null);
