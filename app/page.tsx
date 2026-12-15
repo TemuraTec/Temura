@@ -1,8 +1,16 @@
 "use client";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent, type PointerEvent as PEvent } from "react";
 
 // E-mail do aviso de privacidade: definir NEXT_PUBLIC_CONTACT_EMAIL no painel do Netlify.
 const contato = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "[e-mail de contato]";
+
+// Portfólio: sites que abrem numa janela dentro da página. O site da cliente só carrega no clique.
+type Projeto = { id: string; nome: string; area: string; modelo: string; obra: boolean; url: string; endereco: string; img: string; texto: string };
+const projetos: Projeto[] = [
+  { id: "eduarda-pro", nome: "Eduarda Barreiras", area: "Psicóloga", modelo: "Pro", obra: true, url: "https://eduarda-barreiras.netlify.app/", endereco: "eduarda-barreiras.netlify.app", img: "/v2/img/projetos/eduarda-pro.webp", texto: "A trajetória da Eduarda contada na rolagem, com fotos, movimento e contato direto pelo WhatsApp." },
+  { id: "eduarda-basic", nome: "Eduarda Barreiras", area: "Psicóloga", modelo: "Basic", obra: true, url: "https://temuratec.github.io/Eduarda-Barreiras/", endereco: "temuratec.github.io/Eduarda-Barreiras", img: "/v2/img/projetos/eduarda-basic.webp", texto: "Página única, clara e direta: quem ela atende, como funciona e como agendar pelo WhatsApp." },
+];
+const semMovimento = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 export default function Page() {
   const started = useRef(Date.now());
@@ -35,6 +43,71 @@ export default function Page() {
     document.querySelectorAll(".hero, #contato form").forEach((alvo) => olho.observe(alvo));
     return () => olho.disconnect();
   }, []);
+  // portfólio: inclinação dos cartões e janela do site
+  const [projeto, setProjeto] = useState<Projeto | null>(null);
+  const [carregou, setCarregou] = useState(false);
+  const janela = useRef<HTMLDialogElement>(null);
+  const origem = useRef<HTMLElement | null>(null);
+  const trilho = useRef<HTMLDivElement>(null);
+  const [setas, setSetas] = useState({ antes: false, depois: false });
+  function medirTrilho() {
+    const t = trilho.current;
+    if (!t) return;
+    setSetas({ antes: t.scrollLeft > 4, depois: t.scrollLeft + t.clientWidth < t.scrollWidth - 4 });
+  }
+  useEffect(() => {
+    const t = trilho.current;
+    if (!t) return;
+    medirTrilho();
+    const ro = new ResizeObserver(medirTrilho);
+    ro.observe(t);
+    return () => ro.disconnect();
+  }, []);
+  function inclinar(e: PEvent<HTMLButtonElement>) {
+    if (e.pointerType !== "mouse" || semMovimento()) return;
+    const el = e.currentTarget;
+    const r = el.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width;
+    const y = (e.clientY - r.top) / r.height;
+    el.style.setProperty("--rx", `${((0.5 - y) * 9).toFixed(2)}deg`);
+    el.style.setProperty("--ry", `${((x - 0.5) * 12).toFixed(2)}deg`);
+    el.style.setProperty("--mx", `${(x * 100).toFixed(1)}%`);
+    el.style.setProperty("--my", `${(y * 100).toFixed(1)}%`);
+  }
+  function soltar(e: PEvent<HTMLButtonElement>) {
+    const el = e.currentTarget;
+    ["--rx", "--ry"].forEach((v) => el.style.removeProperty(v));
+  }
+  function abrirProjeto(p: Projeto, el: HTMLElement) {
+    origem.current = el;
+    setCarregou(false);
+    setProjeto(p);
+  }
+  function caminho(d: HTMLElement) {
+    // do cartão até a janela (no celular, de baixo para cima)
+    if (window.matchMedia("(max-width:600px)").matches) return "translateY(100%)";
+    const c = origem.current?.getBoundingClientRect();
+    if (!c) return "scale(.9)";
+    const r = d.getBoundingClientRect();
+    return `translate(${c.left - r.left}px, ${c.top - r.top}px) scale(${c.width / r.width}, ${c.height / r.height})`;
+  }
+  useEffect(() => {
+    const d = janela.current;
+    if (!d || !projeto || d.open) return;
+    d.showModal();
+    if (!semMovimento())
+      d.animate([{ transform: caminho(d), opacity: 0.4 }, { transform: "none", opacity: 1 }], { duration: 460, easing: "cubic-bezier(.2,.85,.25,1)" });
+  }, [projeto]);
+  function fecharProjeto() {
+    const d = janela.current;
+    const fim = () => {
+      d?.close();
+      setProjeto(null);
+      origem.current?.focus();
+    };
+    if (!d || semMovimento()) return fim();
+    d.animate([{ transform: "none", opacity: 1 }, { transform: caminho(d), opacity: 0 }], { duration: 320, easing: "cubic-bezier(.4,0,.6,1)" }).onfinish = fim;
+  }
   // menu do celular e do tablet: some ao rolar para baixo e volta ao rolar para cima
   const [menu, setMenu] = useState(false);
   const [recolhido, setRecolhido] = useState(false);
@@ -135,6 +208,7 @@ export default function Page() {
         <nav aria-label="Principal">
           <a href="#estudio">A Temura</a>
           <a href="#servicos">O que fazemos</a>
+          <a href="#projetos" className="so-largo">Projetos</a>
           <a href="#processo">Como funciona</a>
           <a href="#duvidas">Dúvidas</a>
           <a className="conversar" href="#contato"><span>Vamos conversar</span><span className="seta" aria-hidden="true">↗&#xFE0E;</span></a>
@@ -145,6 +219,7 @@ export default function Page() {
         <nav ref={menuLista} id="menu" className={`menu-lista vidro${menu ? " aberta" : ""}`} aria-label="Menu" onClick={(e) => { if ((e.target as Element).closest("a")) setMenu(false); }}>
           <a href="#estudio">A Temura</a>
           <a href="#servicos">O que fazemos</a>
+          <a href="#projetos">Projetos</a>
           <a href="#processo">Como funciona</a>
           <a href="#duvidas">Dúvidas</a>
           <a className="menu-contato" href="#contato">Vamos conversar<span className="seta" aria-hidden="true">↗&#xFE0E;</span></a>
@@ -161,7 +236,7 @@ export default function Page() {
             <p>Criamos sites e campanhas para atrair novos pacientes, enquanto você se dedica ao que faz de melhor: transformar vidas.</p>
             <a className="botao" href="#contato">Vamos construir o seu crescimento <span className="seta" aria-hidden="true">↗&#xFE0E;</span></a>
           </div>
-          <div className="rotulo contador" aria-hidden="true">01 — 05</div>
+          <div className="rotulo contador" aria-hidden="true">01 — 06</div>
         </section>
       
         <section className="secao" id="estudio">
@@ -229,10 +304,41 @@ export default function Page() {
           </div>
         </section>
       
+        <section className="secao" id="projetos">
+          <div className="conteudo">
+            <div className="rotulo">03 / Projetos</div>
+            <h2 style={{ marginTop: 24 }}>Projetos que estão ganhando&nbsp;forma.</h2>
+            <p className="abre">Alguns dos sites que estamos construindo agora. Abra um projeto para ver o site funcionando, sem sair daqui.</p>
+            <div className="carrossel">
+              <div className="trilho" ref={trilho} onScroll={medirTrilho} role="list" aria-label="Projetos">
+                {projetos.map((p) => (
+                  <div role="listitem" key={p.id}>
+                    <button type="button" className="projeto vidro" onPointerMove={inclinar} onPointerLeave={soltar} onClick={(e) => abrirProjeto(p, e.currentTarget)} aria-label={`Ver o site de ${p.nome}, modelo ${p.modelo}${p.obra ? ", em construção" : ""}`}>
+                      <span className="tela"><img src={p.img} alt="" width="800" height="500" loading="lazy" decoding="async" /></span>
+                      <span className="selos">
+                        <span className="selo">Modelo {p.modelo}</span>
+                        {p.obra && <span className="selo obra">Em construção</span>}
+                      </span>
+                      <span className="projeto-nome">{p.nome}</span>
+                      <span className="projeto-area">{p.area}</span>
+                      <span className="projeto-texto">{p.texto}</span>
+                      <span className="projeto-ver">Ver o site funcionando <span className="seta" aria-hidden="true">↗&#xFE0E;</span></span>
+                    </button>
+                  </div>
+                ))}
+              </div>
+              <div className="setas" hidden={!setas.antes && !setas.depois}>
+                <button type="button" aria-label="Projeto anterior" disabled={!setas.antes} onClick={() => trilho.current?.scrollBy({ left: -trilho.current.clientWidth * 0.8, behavior: "smooth" })}>←</button>
+                <button type="button" aria-label="Próximo projeto" disabled={!setas.depois} onClick={() => trilho.current?.scrollBy({ left: trilho.current.clientWidth * 0.8, behavior: "smooth" })}>→</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <section className="secao" id="processo">
           <img className="poca poca-esq" data-oleo="esq" data-sem="83" src="/v2/img/poca-secao.webp" alt="" width="760" height="620" loading="lazy" />
           <div className="conteudo">
-            <div className="rotulo">03 / Como funciona · Entender. Direcionar. Fazer acontecer.</div>
+            <div className="rotulo">04 / Como funciona · Entender. Direcionar. Fazer acontecer.</div>
             <h2 style={{ marginTop: 24 }}>Antes de fazer,<br />a gente entende você.</h2>
             <p className="abre">Cada profissional tem sua trajetória, seus objetivos e seus desafios. Por isso, nosso trabalho não começa oferecendo uma solução pronta.</p>
             <p className="abre">Começa conhecendo você.</p>
@@ -257,7 +363,7 @@ export default function Page() {
         <section className="secao" id="duvidas">
           <img className="poca poca-esq" data-oleo="esq" data-sem="131" src="/v2/img/poca-secao.webp" alt="" width="760" height="620" loading="lazy" />
           <div className="conteudo grade">
-            <div><div className="rotulo">04 / Dúvidas</div></div>
+            <div><div className="rotulo">05 / Dúvidas</div></div>
             <div>
               <h2>Antes da nossa primeira&nbsp;conversa.</h2>
               <details><summary>Ainda não sei do que preciso para atrair mais pacientes. Vocês podem me ajudar?</summary><p>Sim. Você não precisa chegar até a Temura com a solução pronta. Primeiro entendemos seu momento profissional, seus objetivos e sua presença digital. A partir daí, identificamos oportunidades e recomendamos as soluções que fazem mais sentido para o seu crescimento.</p></details>
@@ -279,7 +385,7 @@ export default function Page() {
           <img className="poca poca-esq poca-contato" data-oleo="esq" data-sem="157" src="/v2/img/poca-secao.webp" alt="" width="760" height="620" loading="lazy" />
           <div className="conteudo grade">
             <div>
-              <div className="rotulo">05 / Contato</div>
+              <div className="rotulo">06 / Contato</div>
             </div>
             <div>
               <div className="rotulo">Todo crescimento começa com um primeiro passo.</div>
@@ -327,6 +433,7 @@ export default function Page() {
             <nav aria-label="Rodapé">
               <a href="#estudio">A Temura</a>
               <a href="#servicos">O que fazemos</a>
+              <a href="#projetos">Projetos</a>
               <a href="#processo">Como funciona</a>
               <a href="#duvidas">Dúvidas</a>
               <a href="#contato">Contato</a>
@@ -336,9 +443,27 @@ export default function Page() {
           </footer>
         </section>
       </main>
-      <a className={oculto || menu ? "flutuante oculto" : "flutuante"} href="#contato" tabIndex={oculto || menu ? -1 : undefined} aria-hidden={oculto || menu}>
+      <a className={oculto || menu || projeto ? "flutuante oculto" : "flutuante"} href="#contato" tabIndex={oculto || menu ? -1 : undefined} aria-hidden={oculto || menu}>
         <span className="longo">Falar com a Temura</span><span className="curto">Conversar</span><span className="seta" aria-hidden="true">↗&#xFE0E;</span>
       </a>
+      <dialog ref={janela} className="janela-projeto vidro" aria-label={projeto ? `Site de ${projeto.nome}, modelo ${projeto.modelo}` : "Projeto"} onCancel={(e) => { e.preventDefault(); fecharProjeto(); }} onClick={(e) => { if (e.target === e.currentTarget) fecharProjeto(); }}>
+        {projeto && (
+          <div className="janela-corpo">
+            <div className="janela-barra">
+              <span className="bolinhas" aria-hidden="true"><i /><i /><i /></span>
+              <span className="endereco"><span aria-hidden="true">🔒&#xFE0E;</span> {projeto.endereco}</span>
+              <span className="selo">Modelo {projeto.modelo}</span>
+              {projeto.obra && <span className="selo obra">Em construção</span>}
+              <a className="janela-acao" href={projeto.url} target="_blank" rel="noopener noreferrer" aria-label="Abrir em nova aba">↗&#xFE0E;</a>
+              <button type="button" className="janela-acao" onClick={fecharProjeto} aria-label="Fechar" autoFocus>×</button>
+            </div>
+            <div className="janela-tela">
+              {!carregou && <span className="carregando" role="status">Carregando o site…</span>}
+              <iframe src={projeto.url} title={`Site de ${projeto.nome}, modelo ${projeto.modelo}`} onLoad={() => setCarregou(true)} sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-forms" referrerPolicy="strict-origin-when-cross-origin" />
+            </div>
+          </div>
+        )}
+      </dialog>
       <dialog
         ref={dialog}
         aria-labelledby="privacy-title"
