@@ -62,7 +62,7 @@ export default function Page() {
       setMenu(false);
       menuBotao.current?.focus();
     };
-    const largo = window.matchMedia("(min-width:961px)");
+    const largo = window.matchMedia("(min-width:601px)");
     const fechar = () => setMenu(false);
     document.addEventListener("pointerdown", fora);
     document.addEventListener("focusin", fora);
