@@ -459,3 +459,32 @@ details p.destaque { color:var(--titulo); }
 footer .redes { align-items:center; gap:8px 18px; }
 footer .redes .rotulo { font-size:11px; }
 .rodape-fim { flex:1 0 100%; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px 24px; padding-top:20px; border-top:1px solid var(--linha); font-size:14px; }
+
+/* menu do celular: o botão redondo cresce até virar a janela e encolhe de volta ao fechar */
+@media (max-width:600px) {
+  .menu-lista {
+    top:calc(24px + env(safe-area-inset-top, 0px)); padding-top:58px;
+    opacity:1; transform:none;
+    clip-path:circle(24px at calc(100% - 24px) 24px);
+    transition:clip-path .38s cubic-bezier(.55,0,.75,.3) .08s, visibility 0s linear .46s;
+  }
+  .menu-lista.aberta {
+    clip-path:circle(150% at calc(100% - 24px) 24px);
+    transition:clip-path .55s cubic-bezier(.25,.9,.3,1), visibility 0s;
+  }
+  .menu-lista::before { content:"Menu"; position:absolute; top:17px; left:26px; font:600 12px/1 'DM Sans',sans-serif; letter-spacing:.18em; text-transform:uppercase; color:rgba(255,255,255,.7); }
+  .menu-lista a { opacity:0; transform:translateY(-6px); transition:opacity .12s ease, transform .12s ease, background-color .2s ease; }
+  .menu-lista.aberta a { opacity:1; transform:none; transition:opacity .3s ease, transform .3s ease, background-color .2s ease; }
+  .menu-lista.aberta a:nth-child(1) { transition-delay:.12s; }
+  .menu-lista.aberta a:nth-child(2) { transition-delay:.16s; }
+  .menu-lista.aberta a:nth-child(3) { transition-delay:.2s; }
+  .menu-lista.aberta a:nth-child(4) { transition-delay:.24s; }
+  .menu-lista.aberta a:nth-child(5) { transition-delay:.28s; }
+  .menu-lista.aberta a:nth-child(6) { transition-delay:.32s; }
+  /* aberto, o botão vira só o "X" por cima da janela: o vidro passa a ser o da janela */
+  .menu-botao { transition:opacity .25s ease, transform .25s ease, visibility 0s, background .2s ease .3s, border-color .2s ease .3s, box-shadow .2s ease .3s, -webkit-backdrop-filter 0s linear .46s, backdrop-filter 0s linear .46s; }
+  .menu-botao[aria-expanded="true"] { background:transparent; border-color:transparent; box-shadow:none; -webkit-backdrop-filter:none; backdrop-filter:none; transition:background .15s ease, border-color .15s ease, box-shadow .15s ease; }
+}
+@media (max-width:600px) and (prefers-reduced-motion:reduce) {
+  .menu-lista, .menu-lista.aberta, .menu-lista a, .menu-lista.aberta a, .menu-botao { transition:none !important; }
+}
