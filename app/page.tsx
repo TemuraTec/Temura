@@ -35,6 +35,46 @@ export default function Page() {
     document.querySelectorAll(".hero, #contato form").forEach((alvo) => olho.observe(alvo));
     return () => olho.disconnect();
   }, []);
+  // menu do celular e do tablet: some ao rolar para baixo e volta ao rolar para cima
+  const [menu, setMenu] = useState(false);
+  const [recolhido, setRecolhido] = useState(false);
+  const menuBotao = useRef<HTMLButtonElement>(null);
+  const menuLista = useRef<HTMLElement>(null);
+  useEffect(() => {
+    let antes = window.scrollY;
+    const rolar = () => {
+      const y = window.scrollY;
+      if (Math.abs(y - antes) < 8 && y > 80) return;
+      setRecolhido(y > 80 && y > antes);
+      antes = y;
+    };
+    window.addEventListener("scroll", rolar, { passive: true });
+    return () => window.removeEventListener("scroll", rolar);
+  }, []);
+  useEffect(() => {
+    if (!menu) return;
+    const fora = (e: Event) => {
+      const alvo = e.target as Node;
+      if (!menuLista.current?.contains(alvo) && !menuBotao.current?.contains(alvo)) setMenu(false);
+    };
+    const tecla = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setMenu(false);
+      menuBotao.current?.focus();
+    };
+    const largo = window.matchMedia("(min-width:961px)");
+    const fechar = () => setMenu(false);
+    document.addEventListener("pointerdown", fora);
+    document.addEventListener("focusin", fora);
+    document.addEventListener("keydown", tecla);
+    largo.addEventListener("change", fechar);
+    return () => {
+      document.removeEventListener("pointerdown", fora);
+      document.removeEventListener("focusin", fora);
+      document.removeEventListener("keydown", tecla);
+      largo.removeEventListener("change", fechar);
+    };
+  }, [menu]);
   useEffect(() => {
     if (privacy) dialog.current?.showModal();
     else dialog.current?.close();
@@ -98,6 +138,16 @@ export default function Page() {
           <a href="#processo">Como funciona</a>
           <a href="#duvidas">Dúvidas</a>
           <a className="conversar" href="#contato"><span>Vamos conversar</span><span className="seta" aria-hidden="true">↗&#xFE0E;</span></a>
+        </nav>
+        <button ref={menuBotao} type="button" className={`menu-botao vidro${recolhido && !menu ? " recolhido" : ""}`} aria-label={menu ? "Fechar menu" : "Abrir menu"} aria-expanded={menu} aria-controls="menu" onClick={() => setMenu(!menu)}>
+          <span className="riscos" aria-hidden="true"><i /><i /><i /></span>
+        </button>
+        <nav ref={menuLista} id="menu" className={`menu-lista vidro${menu ? " aberta" : ""}`} aria-label="Menu" onClick={(e) => { if ((e.target as Element).closest("a")) setMenu(false); }}>
+          <a href="#estudio">A Temura</a>
+          <a href="#servicos">O que fazemos</a>
+          <a href="#processo">Como funciona</a>
+          <a href="#duvidas">Dúvidas</a>
+          <a className="menu-contato" href="#contato">Vamos conversar<span className="seta" aria-hidden="true">↗&#xFE0E;</span></a>
         </nav>
       </header>
       
@@ -286,7 +336,7 @@ export default function Page() {
           </footer>
         </section>
       </main>
-      <a className={oculto ? "flutuante oculto" : "flutuante"} href="#contato" tabIndex={oculto ? -1 : undefined} aria-hidden={oculto}>
+      <a className={oculto || menu ? "flutuante oculto" : "flutuante"} href="#contato" tabIndex={oculto || menu ? -1 : undefined} aria-hidden={oculto || menu}>
         <span className="longo">Falar com a Temura</span><span className="curto">Conversar</span><span className="seta" aria-hidden="true">↗&#xFE0E;</span>
       </a>
       <dialog
