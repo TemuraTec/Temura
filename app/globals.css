@@ -51,7 +51,8 @@
   :root { --asfalto:#0C0D0E; --titulo:#F4F3EF; --texto:#E3E5E4; --rotulo:#C3C8C9; --acao:#FA3C31; --linha:rgba(244,243,239,.18); --margem:clamp(20px,5vw,72px); }
   * { margin:0; padding:0; box-sizing:border-box; }
   html { scroll-behavior:smooth; }
-  body { background:var(--asfalto) url(/v2/img/grao.webp); color:var(--texto); font:400 17px/1.55 'DM Sans',sans-serif; overflow-x:hidden; }
+  /* --grao: opacidade do granulado do fundo (0% = liso, 100% = imagem original) */
+  body { --grao:35%; --veu:color-mix(in srgb, var(--asfalto) calc(100% - var(--grao)), transparent); background:linear-gradient(var(--veu),var(--veu)), var(--asfalto) url(/v2/img/grao.webp); color:var(--texto); font:400 17px/1.55 'DM Sans',sans-serif; overflow-x:hidden; }
   a { color:inherit; text-decoration:none; }
   a:focus-visible, summary:focus-visible, button:focus-visible { outline:2px solid var(--titulo); outline-offset:4px; }
   .pular { position:absolute; left:-9999px; }
@@ -72,7 +73,7 @@
   .seta { display:inline-grid; place-items:center; width:34px; height:34px; border-radius:50%; background:var(--acao); color:#fff; font-size:16px; flex:none; transition:transform .25s ease; }
   .conversar, .saber { display:inline-flex; align-items:center; gap:12px; font-weight:600; white-space:nowrap; min-height:44px; }
   /* texto branco no vermelho: 3,6:1, só passa no AA como texto grande */
-  .botao { display:inline-flex; align-items:center; gap:18px; min-height:56px; padding:8px 10px 8px 28px; border:0; border-radius:999px; background:var(--acao); color:#fff; font:700 19px 'DM Sans',sans-serif; cursor:pointer; }
+  .botao { display:inline-flex; align-items:center; gap:18px; min-height:56px; padding:8px 10px 8px 28px; border:0; border-radius:999px; background:var(--acao); color:#fff; font:700 19px 'DM Sans',sans-serif; cursor:pointer; white-space:nowrap; }
   .botao .seta { width:40px; height:40px; background:var(--asfalto); color:var(--acao); }
   .botao:hover .seta, .saber:hover .seta { transform:rotate(45deg); }
   @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .seta { transition:none; } }
@@ -80,23 +81,16 @@
   /* sombra suave para o texto pequeno sobre o óleo */
   p, li, label, summary, .rotulo { text-shadow:0 0 12px rgba(0,0,0,.8); }
   #processo { padding-bottom:clamp(230px,26vw,340px); }
-  #processo .poca-esq { width:min(38vw,500px); }
   .oleo-solto { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:0; }
   section { position:relative; overflow:hidden; }
   .conteudo { position:relative; z-index:2; padding-inline:var(--margem); }
-  /* óleo: uma poça por seção, num canto, dissolvendo antes da borda (sem linha reta entre seções) */
+  /* óleo: poças só no topo da página; nas seções fica apenas o fundo em movimento */
   .poca { position:absolute; display:block; height:auto; pointer-events:none; user-select:none; z-index:0; }
   .poca-topo { top:0; right:0; width:min(46vw,760px); }
-  .poca-base, .poca-esq, .poca-dir { bottom:0;
+  .poca-base { bottom:0;
     -webkit-mask-image:linear-gradient(to bottom,#000 35%,rgba(0,0,0,.55) 65%,transparent 96%);
             mask-image:linear-gradient(to bottom,#000 35%,rgba(0,0,0,.55) 65%,transparent 96%); }
-  /* nos cantos o óleo se concentra embaixo: a dissolução começa mais tarde */
-  .poca-esq, .poca-dir {
-    -webkit-mask-image:linear-gradient(to bottom,#000 68%,rgba(0,0,0,.55) 85%,transparent 99%);
-            mask-image:linear-gradient(to bottom,#000 68%,rgba(0,0,0,.55) 85%,transparent 99%); }
   .poca-base { right:0; width:max(88vw,720px); }
-  .poca-esq { left:0; width:min(46vw,620px); }
-  .poca-dir { right:0; width:min(46vw,620px); }
 
   .hero { min-height:calc(100svh - 96px); display:flex; flex-direction:column; justify-content:center; padding-bottom:clamp(150px,24vh,260px); }
   .hero .rotulo { margin-bottom:28px; }
@@ -160,17 +154,13 @@
   .secao.ultima { padding-bottom:0; }
   .ultima .area { position:relative; }
   .ultima footer { margin-top:96px; padding-bottom:32px; }
-  .poca-contato { width:min(30vw,400px); }
 
-  /* 02: uma poça por serviço, no canto de fora da coluna da direita, alternando a altura */
+  /* 02: serviços */
   #servicos { padding-bottom:clamp(88px,9vw,128px); }
   .servico { position:relative; }
-  .poca-servico { z-index:-1; right:calc(-1 * var(--margem)); width:min(31vw,450px); }
-  .poca-servico.em-cima { top:0; bottom:auto; transform:scaleY(-1); }
   .embaixo .ficha { justify-content:flex-start; }
   .em-cima .ficha { justify-content:flex-end; }
-  /* altura mínima para a poça caber longe do texto da coluna */
-  @media (min-width:861px) { .servico { min-height:520px; } .embaixo .poca-servico { width:min(26vw,380px); } }
+  @media (min-width:861px) { .servico { min-height:520px; } }
 
   /* entrada do texto: o estado escondido só existe com a classe .anima, posta pelo JS */
   .linha, .linha > span { display:block; }
@@ -192,19 +182,15 @@
     .hero { justify-content:flex-start; padding-top:96px; padding-bottom:170px; min-height:calc(100svh - 90px); }
     .poca-topo { width:58vw; top:-24px; }
     .poca-base { width:150vw; }
-    .poca-esq, .poca-dir { width:70vw; }
     .secao { padding-bottom:180px; }
     #processo { padding-bottom:190px; }
-    #processo .poca-esq { width:64vw; }
 
     form { grid-template-columns:minmax(0,1fr); }
     .secao.ultima { padding-bottom:0; }
     #servicos { padding-bottom:64px; }
     .servico { padding-bottom:150px; }
-    .poca-servico, .poca-servico.em-cima { top:auto; bottom:0; transform:none; width:58vw; }
     .ultima .area { padding-bottom:140px; }
     .ultima footer { margin-top:0; }
-    .poca-contato { width:62vw; }
   }
 
   /* formulário: retorno do envio */
@@ -481,4 +467,134 @@ footer .redes .rotulo { font-size:11px; }
 }
 @media (max-width:600px) and (prefers-reduced-motion:reduce) {
   .menu-lista, .menu-lista.aberta, .menu-lista a, .menu-lista.aberta a, .menu-lista::before, .menu-botao { transition:none !important; }
+}
+
+.quebra { display:none; } /* quebra escolhida à mão: só no desktop */
+
+/* Frase de fecho dos passos, em todas as telas: branca fina e arremate em vermelho, no centro */
+#processo .passos + .abre { max-width:none; margin-top:96px; font-size:clamp(17px,4.7vw,26px); line-height:1.35; font-weight:400; text-align:center; }
+.arremate { display:block; color:var(--acao); font-weight:700; }
+@media (max-width:860px) {
+  #processo { padding-bottom:8px; }  /* com o respiro da seção seguinte, dá os mesmos 96px */
+}
+
+/* Quebras de linha, em todas as telas: grupos de palavras (app/fluxo.tsx) não se separam e as linhas ficam equilibradas */
+.junto { white-space:nowrap; }
+main :is(p, li, summary, .projeto-texto) { text-wrap:balance; }
+@media (max-width:600px) { .junto { display:inline-block; white-space:normal; } }  /* grupo maior que a tela quebra por dentro, em vez de vazar */
+@media (max-width:600px) {  /* título do topo em 4 linhas escolhidas; a letra acompanha a tela para a mais longa (13,1em) caber */
+  .hero .chamada { font-size:min(30px, calc((100vw - 2 * var(--margem)) / 13.2)); }
+  .verso { display:block; white-space:nowrap; }
+}
+@media (max-width:389px) {  /* celular estreito: título acompanha a tela, para as linhas caberem como nos maiores */
+  main h2 { font-size:7.1vw; }
+  .manifesto h2 { font-size:7.6vw; }
+}
+
+/* Ficha embaixo do serviço: a linha dela já separa, então o link não repete outra logo acima (volta no hover) */
+@media (max-width:1359px) { .servico .saber:not(:hover) { border-bottom-color:transparent; } }
+
+/* CELULAR: mesmo ritmo do desktop. Entre seções 176px (64 + 112); na frase de fecho 96px de cada lado;
+   título > texto 32px; parágrafo > parágrafo 20px (16px nos passos); texto > botão 40px. */
+@media (max-width:600px) {
+  /* botão sempre em 1 linha: a letra acompanha a tela. 72px = margens, vão e seta; 17,6em = o texto mais longo */
+  .botao { gap:8px; padding:8px 10px 8px 18px; font-size:min(17px, calc((100vw - 2 * var(--margem) - 72px) / 17.6)); }
+  .botao .seta { width:36px; height:36px; }
+
+  .secao { padding-block:64px 112px; }
+  #projetos { padding-bottom:112px; }
+  #processo { padding-bottom:32px; }
+  .secao.ultima { padding-bottom:0; }
+  .ultima .area { padding-bottom:112px; }
+
+  .corpo { margin-top:32px; }
+  .corpo p + p, .abre + .abre, .servico p + p { margin-top:20px; }
+  .passos p + p { margin-top:16px; }
+  .fecho { margin-top:40px; }
+  .carrossel, form, details:first-of-type { margin-top:40px; }
+  .manifesto h2 { margin:24px 0 0; }
+  .manifesto .botao { margin-top:40px; }
+  .passos { margin-top:56px; }
+
+  #servicos { padding-bottom:0; }
+  .servico { gap:40px; margin-top:56px; padding-block:40px 112px; }
+  .servico + .servico { margin-top:0; }
+  .servico .lista { margin:28px 0 0; }
+}
+
+/* DESKTOP: layout de texto (parecer v2 da Desiguini, 18/12/2026). Nada aqui vale abaixo de 861 px.
+   Seções de leitura: rótulo na esquerda, conteúdo na direita. Dúvidas e Contato: bloco no centro da tela.
+   861–1359: parágrafos empilhados. 1360+: pares lado a lado e ficha ao lado. 1600+: a letra cresce com a tela. */
+@media (min-width:861px) {
+  :root { --col-rotulo:clamp(200px,19.5vw,280px); --vao:clamp(32px,3.5vw,56px); --corpo:17px; --medida:calc(var(--corpo) * 35); --bloco:860px; --respiro:clamp(112px,8.5vw,168px); --topo-manifesto:clamp(56px,4vw,80px); }
+
+  /* grade */
+  #estudio .grade, #servicos > .conteudo, #projetos > .conteudo, #processo > .conteudo, .manifesto > .conteudo {
+    display:grid; grid-template-columns:var(--col-rotulo) minmax(0,1fr); gap:0 var(--vao);
+  }
+  :is(#servicos, #projetos, #processo, .manifesto) > .conteudo > * { grid-column:2; }
+  :is(#servicos, #projetos, #processo, .manifesto) > .conteudo > .rotulo { grid-column:1; grid-row:1 / span 2; padding-top:13px; }
+  :is(#servicos, #projetos, #processo, .manifesto) > .conteudo > h2 { grid-row:1; margin:0 !important; }  /* vence o margin-top inline, que é do celular */
+  :is(#servicos, #projetos, #processo) > .conteudo > :is(.servico, .carrossel, .passos, .passos + .abre) { grid-column:1 / -1; }
+  #estudio .grade > :first-child > .rotulo { padding-top:13px; }
+
+  /* Dúvidas e Contato: bloco no centro, tudo à esquerda dentro dele */
+  :is(#duvidas, #contato) .grade { display:block; padding-inline:max(var(--margem), calc((100% - var(--bloco)) / 2)); }
+  #duvidas h2 { margin-top:24px; }
+  #contato .grade > * + * { margin-top:12px; }
+
+  /* títulos */
+  main h2 { max-width:840px; font-size:clamp(32px,3vw,60px); }
+  .manifesto h2 { max-width:1200px; font-size:clamp(36px,3.9vw,76px); }
+  .servico h3 { font-size:clamp(26px,2.2vw,40px); }
+  .passos h3 { font-size:clamp(21px,2vw,30px); }
+
+  /* texto: tamanho, medida e espaços */
+  .hero p { max-width:36em; margin:30px 0 36px; font-size:clamp(19px,calc(1.35vw - 2px),24px); line-height:1.45; }
+  .corpo p, .abre, .servico p:not(.nota), .lista li, .passos p, details p, form label { font-size:var(--corpo); }
+  summary { font-size:clamp(19px,1.1vw,22px); }
+  .corpo, .abre, .servico p, .lista, details p { max-width:var(--medida); }
+  .fecho { max-width:44em; }
+  .corpo, .abre { margin-top:32px; }
+  .corpo p + p, .abre + .abre, .servico p + p { margin-top:20px; }
+  .passos p + p { margin-top:16px; }
+  /* frase de fecho: no centro da página e à mesma distância dos passos e do título seguinte */
+  #processo .passos + .abre { margin-top:var(--respiro); font-size:clamp(22px,2.1vw,42px); line-height:1.3; }
+  .carrossel, form { margin-top:48px; }
+  .manifesto .botao { justify-self:start; margin-top:40px; }
+
+  /* leitura: grupos de palavras não se separam (app/fluxo.tsx) e as linhas têm tamanhos parecidos */
+  .quebra { display:inline; }
+
+  /* espaço entre seções */
+  .secao { padding-block:clamp(72px,5.5vw,104px) clamp(120px,10vw,168px); }
+  #projetos { padding-bottom:clamp(96px,9vw,140px); }
+  #processo { padding-bottom:calc(var(--respiro) - var(--topo-manifesto)); }
+  .manifesto { padding-block:var(--topo-manifesto) clamp(96px,7vw,128px); }
+
+  /* serviços: rótulo | texto | ficha (a ficha só vai para o lado a partir de 1360) */
+  .servico { display:block; min-height:0; padding-bottom:120px; }
+  .servico > div { display:grid; grid-template-columns:var(--col-rotulo) minmax(0,var(--medida)); column-gap:var(--vao); align-content:start; }
+  .servico > div > * { grid-column:2; }
+  .servico > div > .rotulo { grid-column:1; grid-row:1 / span 3; padding-top:9px; }
+  .servico > div > h3 { grid-row:1; margin:0 0 24px; }
+  .servico .lista { margin:28px 0 0; }
+  .servico .saber { justify-self:start; }
+  .servico .ficha { justify-content:flex-start; max-width:var(--medida); margin:48px 0 0 calc(var(--col-rotulo) + var(--vao)); padding:24px 0 0; gap:24px; border-left:0; border-top:1px solid var(--linha); }
+}
+/* a ficha só fica ao lado quando a palavra mais longa ("PROCURANDO") cabe na coluna */
+@media (min-width:1360px) {
+  :root { --bloco:1040px; }
+  .corpo, .duo { display:grid; grid-template-columns:1fr 1fr; column-gap:var(--vao); }
+  main h2, .fecho { max-width:none; }  /* o que cabe numa linha não quebra */
+  .passos p:not(:has(> strong)) { max-width:24em; }
+  .corpo { max-width:none; }
+  .corpo p + p { margin-top:0; }
+  .duo .abre + .abre { margin-top:32px; }
+  .servico { display:grid; grid-template-columns:calc(var(--col-rotulo) + var(--vao) + var(--medida)) minmax(220px,1fr); gap:var(--vao); min-height:520px; padding-bottom:0; }
+  .servico .ficha { margin:0; padding:0 0 0 clamp(20px,2.5vw,40px); gap:40px; border-top:0; border-left:1px solid var(--linha); }
+  .ficha strong { font-size:clamp(22px,1.7vw,34px); }
+}
+@media (min-width:1600px) {
+  :root { --corpo:clamp(17px,1.04vw,21px); --bloco:1104px; }
 }
