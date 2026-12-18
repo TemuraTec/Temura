@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type PointerEvent as PEvent } from "react";
+import { Fluxo } from "./fluxo";
 
 // E-mail do aviso de privacidade: definir NEXT_PUBLIC_CONTACT_EMAIL no painel do Netlify.
 const contato = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "[e-mail de contato]";
@@ -256,27 +257,26 @@ export default function Page() {
         </nav>
       </header>
       
-      <main id="conteudo">
+      <main id="conteudo"><Fluxo>
         <section className="hero">
           <img className="poca poca-topo" data-oleo="topo" data-sem="11" src="/v2/img/poca-hero-topo.webp" alt="" width="900" height="720" />
           <img className="poca poca-base" data-oleo="base" data-sem="47" src="/v2/img/poca-hero-base.webp" alt="" width="1600" height="520" />
           <div className="conteudo">
             <h1 className="rotulo">Marketing e tecnologia para fazer crescer quem cuida de pessoas.</h1>
-            <div className="chamada">Que os horários livres na sua agenda sejam uma escolha, não uma necessidade.</div>
-            <p>Criamos sites e campanhas para atrair novos pacientes, enquanto você se dedica ao que faz de melhor: transformar vidas.</p>
-            <a className="botao" href="#contato">Vamos construir o seu crescimento <span className="seta" aria-hidden="true">↗&#xFE0E;</span></a>
+            <div className="chamada"><span className="verso">Que os horários</span> <span className="verso">livres na sua agenda</span> <span className="verso">sejam uma escolha,</span> <span className="verso">não uma necessidade.</span></div>
+            <p>Criamos sites e campanhas para atrair novos pacientes, enquanto você <br className="quebra" />se dedica ao que faz de melhor: transformar vidas.</p>
+            <a className="botao" href="#contato">Vamos construir o seu Crescimento <span className="seta" aria-hidden="true">↗&#xFE0E;</span></a>
           </div>
           <div className="rotulo contador" aria-hidden="true">01 — 06</div>
         </section>
       
         <section className="secao" id="estudio">
-          <img className="poca poca-esq" data-oleo="esq" data-sem="29" src="/v2/img/poca-secao.webp" alt="" width="760" height="620" loading="lazy" />
           <div className="conteudo grade">
             <div>
               <div className="rotulo">01 / A Temura</div>
             </div>
             <div>
-              <h2>Você aprendeu a cuidar de pessoas.<br />Nosso trabalho é cuidar do seu&nbsp;crescimento.</h2>
+              <h2>Você aprendeu a cuidar de pessoas.<br />Nosso trabalho é cuidar do seu&nbsp;Crescimento.</h2>
               <div className="corpo">
                 <p>Você dedicou anos da sua vida a estudar, se especializar e oferecer o melhor atendimento possível. Mas ser excelente no que você faz e saber atrair novos pacientes são habilidades diferentes. E você não precisa dominar as duas.</p>
                 <p>Somos a Temura. Nascemos para cuidar daquilo que está além dos seus atendimentos. Usamos marketing e tecnologia para atrair novos pacientes, reduzir sua dependência de indicações e ajudar você a construir uma agenda mais previsível.</p>
@@ -290,11 +290,12 @@ export default function Page() {
           <div className="conteudo">
             <div className="rotulo">02 / O que fazemos</div>
             <h2 style={{ marginTop: 24 }}>Da primeira busca à primeira&nbsp;consulta.</h2>
-            <p className="abre">Atrair novos pacientes exige mais do que estar presente na internet. É preciso ser encontrado, transmitir confiança e facilitar o agendamento.</p>
-            <p className="abre">Nossas soluções foram pensadas para atuar nessa jornada.</p>
+            <div className="duo">
+              <p className="abre">Atrair novos pacientes exige mais do que estar presente na internet. É preciso ser encontrado, transmitir confiança e facilitar o agendamento.</p>
+              <p className="abre">Nossas soluções foram pensadas para atuar nessa jornada.</p>
+            </div>
       
             <article className="servico embaixo">
-              <img className="poca poca-dir poca-servico embaixo" data-oleo="dir" data-sem="63" src="/v2/img/poca-secao-dir.webp" alt="" width="760" height="620" loading="lazy" />
               <div>
                 <div className="rotulo">/01 — Sites &amp; Landing Pages · Confiança que converte</div>
                 <h3>Sites &amp; Landing Pages.</h3>
@@ -307,13 +308,12 @@ export default function Page() {
               </div>
               <aside className="ficha">
                 <div className="rotulo">temura · A primeira impressão importa.</div>
-                <div><strong>A confiança começa antes da consulta.</strong></div>
+                <div><strong>A Confiança começa antes da consulta.</strong></div>
                 <div className="rotulo">Presença digital · Temura / 01</div>
               </aside>
             </article>
       
             <article className="servico em-cima">
-              <img className="poca poca-dir poca-servico em-cima" data-oleo="dir" data-sem="197" src="/v2/img/poca-secao-dir.webp" alt="" width="760" height="620" loading="lazy" />
               <div>
                 <div className="rotulo">/02 — Tráfego pago · Visibilidade que gera demanda</div>
                 <h3>Tráfego pago.</h3>
@@ -366,36 +366,35 @@ export default function Page() {
         </section>
 
         <section className="secao" id="processo">
-          <img className="poca poca-esq" data-oleo="esq" data-sem="83" src="/v2/img/poca-secao.webp" alt="" width="760" height="620" loading="lazy" />
           <div className="conteudo">
             <div className="rotulo">04 / Como funciona · Entender. Direcionar. Fazer acontecer.</div>
-            <h2 style={{ marginTop: 24 }}>Seu crescimento começa com as perguntas&nbsp;certas.</h2>
-            <p className="abre">Não acreditamos em soluções prontas para realidades diferentes. Cada profissional tem seu momento, seus desafios e suas ambições.</p>
-            <p className="abre">Por isso, antes de pensar no que podemos oferecer, queremos entender o que faz sentido para o seu crescimento.</p>
+            <h2 style={{ marginTop: 24 }}>Seu Crescimento começa com{" "}as perguntas&nbsp;certas.</h2>
+            <div className="duo">
+              <p className="abre">Não acreditamos em soluções prontas para realidades diferentes. Cada profissional tem seu momento, seus desafios e suas ambições.</p>
+              <p className="abre">Por isso, antes de pensar no que podemos oferecer, queremos entender o que faz sentido para o seu crescimento.</p>
+            </div>
             <ol className="passos">
               <li><div className="rotulo">01 / Diagnóstico</div><h3>Entender.</h3><p><strong>Queremos conhecer mais do que sua especialidade.</strong></p><p>Começamos com um briefing para conhecer sua trajetória, seu momento profissional, como novos pacientes chegam até você e os desafios que enfrenta para crescer.</p><p>Queremos entender não apenas onde você está, mas também onde deseja chegar.</p></li>
               <li><div className="rotulo">02 / Estratégia</div><h3>Direcionar.</h3><p><strong>Crescer também é saber onde investir.</strong></p><p>A partir do que conhecemos sobre você, analisamos seu cenário, identificamos oportunidades de crescimento e preparamos uma reunião personalizada para apresentar os caminhos que podemos seguir juntos.</p><p>Nossa recomendação considera seus objetivos, seu momento profissional e os recursos disponíveis para investir.</p><p>Você não precisa contratar tudo. Precisa contratar o que realmente faz sentido para você.</p></li>
-              <li><div className="rotulo">03 / Execução</div><h3>Fazer acontecer.</h3><p><strong>Transformamos direção em movimento.</strong></p><p>Com a estratégia definida e a proposta aprovada, assumimos a execução do seu projeto. Cuidamos de cada etapa das soluções contratadas, mantendo você informado e envolvido nas decisões importantes.</p><p>Você acompanha a evolução do projeto, revisa e aprova os materiais, sem precisar assumir a complexidade técnica da execução.</p><p className="destaque">Seu crescimento ganha uma estratégia, e você ganha mais tempo para se dedicar ao seu trabalho.</p></li>
+              <li><div className="rotulo">03 / Execução</div><h3>Fazer acontecer.</h3><p><strong>Transformamos direção em movimento.</strong></p><p>Com a estratégia definida e a proposta aprovada, assumimos a execução do seu projeto. Cuidamos de cada etapa das soluções contratadas, mantendo você informado e envolvido nas decisões importantes.</p><p>Você acompanha a evolução do projeto, revisa e aprova os materiais, sem precisar assumir a complexidade técnica da execução.</p><p className="destaque">Seu crescimento ganha uma estratégia, <br className="quebra" />e você ganha mais&nbsp;tempo&nbsp;para <br className="quebra" />se dedicar ao seu trabalho.</p></li>
             </ol>
-            <p className="abre destaque">Você não precisa se tornar especialista em marketing e tecnologia. É para isso que estamos aqui.</p>
+            <p className="abre destaque">Você não precisa se tornar especialista em marketing e tecnologia. <span className="arremate">É para isso que estamos aqui.</span></p>
           </div>
         </section>
       
         <section className="secao manifesto">
-          <img className="poca poca-dir" data-oleo="dir" data-sem="101" src="/v2/img/poca-secao-dir.webp" alt="" width="760" height="620" loading="lazy" />
           <div className="conteudo">
-            <div className="rotulo">Acreditamos no seu crescimento.</div>
-            <h2>Quem dedica a vida a cuidar de pessoas também merece&nbsp;prosperar.</h2>
-            <a className="botao" href="#contato">Vamos construir o seu crescimento <span className="seta" aria-hidden="true">↗&#xFE0E;</span></a>
+            <div className="rotulo">Acreditamos no seu Crescimento.</div>
+            <h2>Quem dedica a vida a cuidar de pessoas também merece prosperar.</h2>
+            <a className="botao" href="#contato">Vamos construir o seu Crescimento <span className="seta" aria-hidden="true">↗&#xFE0E;</span></a>
           </div>
         </section>
       
         <section className="secao" id="duvidas">
-          <img className="poca poca-esq" data-oleo="esq" data-sem="131" src="/v2/img/poca-secao.webp" alt="" width="760" height="620" loading="lazy" />
           <div className="conteudo grade">
             <div><div className="rotulo">05 / Dúvidas</div></div>
             <div>
-              <h2>Antes da nossa primeira&nbsp;conversa.</h2>
+              <h2>Antes da nossa{" "}primeira&nbsp;conversa.</h2>
               <details><summary>Ainda não sei do que preciso para atrair mais pacientes. Vocês podem me&nbsp;ajudar?</summary><p>Sim. Você não precisa entender de marketing ou saber exatamente qual serviço contratar para conversar com a Temura.</p><p>Nosso primeiro passo é conhecer seu momento profissional, entender seus objetivos e identificar o que pode estar limitando seu crescimento. A partir disso, recomendamos as soluções que fazem sentido para a sua realidade.</p><p className="destaque">Você não precisa chegar com as respostas. Vamos encontrá-las juntos.</p></details>
               <details><summary>A Temura atende apenas clínicas?</summary><p>Não. Trabalhamos com profissionais de saúde que atuam de forma independente, consultórios e clínicas, em diferentes momentos de suas trajetórias.</p><p>Seja para conquistar seus primeiros pacientes, consolidar sua atuação profissional ou expandir uma clínica já estabelecida, nossas soluções são direcionadas à sua realidade e aos seus objetivos.</p><p className="destaque">Você não precisa ter um grande negócio para começar a investir no seu crescimento.</p></details>
               <details><summary>Posso contratar apenas um dos serviços?</summary><p>Sim. Nossas soluções podem ser contratadas individualmente ou de forma integrada, de acordo com suas necessidades e seus objetivos.</p><p>Você pode começar pelo desenvolvimento de um site, pela gestão de tráfego pago ou combinar as duas soluções em uma estratégia de crescimento.</p><p className="destaque">Seu investimento pode evoluir à medida que seu negócio cresce.</p></details>
@@ -417,16 +416,17 @@ export default function Page() {
       
         <section className="secao ultima" id="contato">
           <div className="area">
-          <img className="poca poca-esq poca-contato" data-oleo="esq" data-sem="157" src="/v2/img/poca-secao.webp" alt="" width="760" height="620" loading="lazy" />
           <div className="conteudo grade">
             <div>
               <div className="rotulo">06 / Contato</div>
             </div>
             <div>
               <div className="rotulo">Seu próximo movimento começa aqui.</div>
-              <h2 style={{ marginTop: 24 }}>Até onde você quer chegar?</h2>
-              <p className="abre">Queremos conhecer sua trajetória, entender seu momento profissional e descobrir como o marketing e a tecnologia podem ajudar você a alcançar seus objetivos.</p>
-              <p className="abre">Você não precisa ter todas as respostas. Vamos encontrar a direção juntos.</p>
+              <h2 style={{ marginTop: 24 }}>Até onde você&nbsp;quer&nbsp;chegar?</h2>
+              <div className="duo">
+                <p className="abre">Queremos conhecer sua trajetória, entender seu momento profissional e descobrir como o marketing e a tecnologia podem ajudar você a alcançar seus objetivos.</p>
+                <p className="abre">Você não precisa ter todas as respostas. Vamos encontrar a direção juntos.</p>
+              </div>
               
               <form onSubmit={submit}>
                 <label>Seu nome *<input name="name" autoComplete="name" placeholder="Como podemos chamar você?" required minLength={2} maxLength={100} /></label>
@@ -482,7 +482,7 @@ export default function Page() {
             </div>
           </footer>
         </section>
-      </main>
+      </Fluxo></main>
       <a className={oculto || menu || projeto ? "flutuante oculto" : "flutuante"} href="#contato" tabIndex={oculto || menu ? -1 : undefined} aria-hidden={oculto || menu}>
         <span className="longo">Falar com a Temura</span><span className="curto">Conversar</span><span className="seta" aria-hidden="true">↗&#xFE0E;</span>
       </a>
