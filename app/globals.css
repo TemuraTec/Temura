@@ -411,6 +411,8 @@ h2, h3, .rotulo, .ficha strong, .botao, .saber, .destaque, .passos strong, .hero
 }
 .selo.obra { color:#FFD9A8; background:rgba(255,176,64,.12); border-color:rgba(255,190,100,.35); }
 .selo.obra::before { content:""; width:7px; height:7px; border-radius:50%; background:#FFB347; box-shadow:0 0 0 3px rgba(255,179,71,.2); }
+.selo.no-ar { color:#BFF0D0; background:rgba(74,200,130,.12); border-color:rgba(110,220,160,.35); }
+.selo.no-ar::before { content:""; width:7px; height:7px; border-radius:50%; background:#4AC882; box-shadow:0 0 0 3px rgba(74,200,130,.2); }
 .projeto-nome { margin:16px 8px 0; font:800 clamp(21px,2vw,26px)/1.1 'Archivo',sans-serif; font-stretch:122%; letter-spacing:-.02em; text-shadow:0 1px 6px rgba(0,0,0,.35); }
 .projeto-area { margin:6px 8px 0; font-size:13px; letter-spacing:.16em; text-transform:uppercase; color:var(--rotulo); }
 .projeto-texto { margin:14px 8px 0; font-size:16px; line-height:1.5; color:var(--texto); text-shadow:0 1px 6px rgba(0,0,0,.35); text-wrap:pretty; }
@@ -444,7 +446,7 @@ dialog.janela-projeto[open]::backdrop { animation:aparece .35s ease; }
 @media (max-width:600px) {
   dialog.janela-projeto { width:100vw; height:100dvh; border-radius:0; border:0; }
   .janela-barra { padding:calc(8px + env(safe-area-inset-top,0px)) 10px 8px 14px; gap:8px; }
-  .bolinhas, .janela-barra .selo:not(.obra) { display:none; }
+  .bolinhas, .janela-barra .selo:not(.obra):not(.no-ar) { display:none; }
   .selo { letter-spacing:.07em; padding:5px 9px; font-size:10.5px; }
   .selos { gap:6px; }
 }
