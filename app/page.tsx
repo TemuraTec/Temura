@@ -7,7 +7,7 @@ const contato = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "[e-mail de contato]";
 // Portfólio: sites que abrem numa janela dentro da página. O site da cliente só carrega no clique.
 type Projeto = { id: string; nome: string; area: string; modelo?: string; obra: boolean; url: string; endereco: string; img: string; texto: string };
 const projetos: Projeto[] = [
-  { id: "vitoria-madureira", nome: "Vitória Madureira", area: "Psicóloga", obra: false, url: "https://vitoriamadureira.com.br/", endereco: "vitoriamadureira.com.br", img: "/v2/img/projetos/vitoria-madureira.webp", texto: "Site completo, com páginas próprias para a psicoterapia, a supervisão clínica e o workbook." },
+  { id: "vitoria-madureira", nome: "Vitória Madureira", area: "Psicóloga", obra: false, url: "https://vitoriamadureira.com.br/", endereco: "vitoriamadureira.com.br", img: "/v2/img/projetos/vitoria-madureira.webp", texto: "Site completo para psicóloga, com páginas próprias para a psicoterapia, a supervisão clínica e o workbook de ansiedade." },
   { id: "eduarda-pro", nome: "Eduarda Barreiras", area: "Psicóloga", modelo: "Pro", obra: true, url: "https://eduarda-barreiras.netlify.app/", endereco: "eduarda-barreiras.netlify.app", img: "/v2/img/projetos/eduarda-pro.webp", texto: "A trajetória da Eduarda contada na rolagem, com fotos, movimento e contato direto pelo WhatsApp." },
   { id: "eduarda-basic", nome: "Eduarda Barreiras", area: "Psicóloga", modelo: "Basic", obra: true, url: "https://temuratec.github.io/Eduarda-Barreiras/", endereco: "temuratec.github.io/Eduarda-Barreiras", img: "/v2/img/projetos/eduarda-basic.webp", texto: "Página única, clara e direta: quem ela atende, como funciona e como agendar pelo WhatsApp." },
 ];
@@ -338,8 +338,8 @@ export default function Page() {
         <section className="secao" id="projetos">
           <div className="conteudo">
             <div className="rotulo">03 / Projetos</div>
-            <h2 style={{ marginTop: 24 }}>Projetos que estão ganhando&nbsp;forma.</h2>
-            <p className="abre">Sites que já estão no ar e outros que estamos construindo agora. Abra um projeto para ver o site funcionando, sem sair daqui.</p>
+            <h2 style={{ marginTop: 24 }}>Projetos no ar e em&nbsp;construção.</h2>
+            <p className="abre">Um site já está no ar e outros estamos construindo agora. Abra um projeto para ver o site funcionando, sem sair daqui.</p>
             <div className="carrossel">
               <div className="trilho" ref={trilho} onScroll={medirTrilho} role="list" aria-label="Projetos">
                 {projetos.map((p) => (
