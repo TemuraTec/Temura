@@ -1,9 +1,7 @@
 "use client";
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type PointerEvent as PEvent } from "react";
+import { Aviso } from "./aviso";
 import { Fluxo } from "./fluxo";
-
-// E-mail do aviso de privacidade: definir NEXT_PUBLIC_CONTACT_EMAIL no painel do Netlify.
-const contato = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "[e-mail de contato]";
 
 // Portfólio: sites que abrem numa janela dentro da página. O site da cliente só carrega no clique.
 type Projeto = { id: string; nome: string; area: string; modelo?: string; obra: boolean; url: string; endereco: string; img: string; texto: string };
@@ -263,7 +261,7 @@ export default function Page() {
           <img className="poca poca-topo" data-oleo="topo" data-sem="11" src="/v2/img/poca-hero-topo.webp" alt="" width="900" height="720" />
           <img className="poca poca-base" data-oleo="base" data-sem="47" src="/v2/img/poca-hero-base.webp" alt="" width="1600" height="520" />
           <div className="conteudo">
-            <h1 className="rotulo">Marketing e tecnologia para fazer crescer quem cuida de pessoas.</h1>
+            <h1 className="rotulo">Sites e tráfego pago para clínicas e profissionais de saúde</h1>
             <div className="chamada"><span className="verso">Que os horários</span> <span className="verso">livres na sua agenda</span> <span className="verso">sejam uma escolha,</span> <span className="verso">não uma necessidade.</span></div>
             <p>Criamos sites e campanhas para atrair novos pacientes, enquanto você <br className="quebra" />se dedica ao que faz de melhor: transformar vidas.</p>
             <a className="botao" href="#contato">Vamos construir o seu Crescimento <span className="seta" aria-hidden="true">↗&#xFE0E;</span></a>
@@ -299,7 +297,7 @@ export default function Page() {
             <article className="servico embaixo">
               <div>
                 <div className="rotulo">/01 — Sites &amp; Landing Pages · Confiança que converte</div>
-                <h3>Sites &amp; Landing Pages.</h3>
+                <h3>Sites e landing pages para clínicas.</h3>
                 <p className="destaque">Seu site precisa trabalhar por você.</p>
                 <p>Enquanto você atende seus pacientes, seu site pode apresentar seu trabalho, transmitir confiança, esclarecer dúvidas e facilitar novos agendamentos.</p>
                 <p>Por isso, cada página que desenvolvemos vai além da estética. Pensamos estrategicamente em como transformar visitas em confiança, confiança em contato e contato em oportunidades de atendimento.</p>
@@ -317,7 +315,7 @@ export default function Page() {
             <article className="servico em-cima">
               <div>
                 <div className="rotulo">/02 — Tráfego pago · Visibilidade que gera demanda</div>
-                <h3>Tráfego pago.</h3>
+                <h3>Tráfego pago para consultórios.</h3>
                 <p className="destaque">Não espere que te encontrem por acaso.</p>
                 <p>Indicações são valiosas, mas depender exclusivamente delas significa ter pouco controle sobre a chegada de novos pacientes.</p>
                 <p>Todos os dias, pessoas procuram pelo atendimento que você oferece. Criamos campanhas estratégicas para que essas pessoas encontrem seu trabalho.</p>
@@ -479,7 +477,7 @@ export default function Page() {
             </nav>
             <div className="rodape-fim">
               <span className="rotulo">© {new Date().getFullYear()} Temura. Todos os direitos reservados.</span>
-              <button type="button" className="elo" onClick={() => setPrivacy(true)}>Política de privacidade</button>
+              <a className="elo" href="/politica-de-privacidade">Política de privacidade</a>
             </div>
           </footer>
         </section>
@@ -514,15 +512,7 @@ export default function Page() {
         }}
       >
         <button className="fechar" autoFocus onClick={() => setPrivacy(false)} aria-label="Fechar aviso de privacidade">×</button>
-        <span className="rotulo">TEMURA / PRIVACIDADE</span>
-        <h2 id="privacy-title">Seu contato,<br />com cuidado.</h2>
-        <p>O formulário pede nome, profissão ou especialidade, WhatsApp, e-mail, empresa (opcional), serviço de interesse e mensagem. Usamos esses dados só para avaliar o seu pedido e responder a você. Fazemos isso com o consentimento que você dá ao marcar a caixa antes de enviar. Sem ele, não conseguimos receber o seu contato pelo formulário.</p>
-        <p>Quem responde por esses dados é a Temura. Para falar sobre eles, escreva para {contato}.</p>
-        <p>O seu contato chega à Temura por e-mail e fica na nossa caixa de entrada por 12 meses depois do último contato. No caminho, passa por duas empresas estrangeiras: a Netlify, que hospeda o site, e o Resend, que faz o envio. Por isso, os seus dados podem ser processados fora do Brasil, principalmente nos Estados Unidos. Para proteger o site contra abuso, a hospedagem também processa o seu endereço IP.</p>
-        <p>Não vendemos os seus dados nem usamos este formulário para colocar você em listas de marketing. Este site não instala cookies de publicidade.</p>
-        <p>A qualquer momento, você pode pedir: confirmação de que tratamos os seus dados, acesso, correção, anonimização, bloqueio ou exclusão, portabilidade, informação sobre com quem eles foram compartilhados e a retirada do consentimento. É só escrever para o e-mail acima. Você também pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD).</p>
-        <p>Não envie senhas, documentos ou dados de saúde pelo formulário.</p>
-        <p>Atualizado em dezembro de 2026.</p>
+        <Aviso Titulo="h2" />
         <button className="botao" onClick={() => setPrivacy(false)}>Entendi <span className="seta" aria-hidden="true">✓</span></button>
       </dialog>
     </>

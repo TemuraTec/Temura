@@ -1,0 +1,21 @@
+import type { Metadata } from "next";
+import { Aviso } from "../aviso";
+
+const titulo = "Política de privacidade | Temura";
+const endereco = "/politica-de-privacidade";
+export const metadata: Metadata = {
+  title: titulo,
+  description: null,
+  alternates: { canonical: endereco },
+  openGraph: { type: "website", locale: "pt_BR", url: endereco, siteName: "Temura", title: titulo },
+  twitter: { card: "summary", title: titulo },
+};
+
+export default function Politica() {
+  return (
+    <main className="pagina-aviso">
+      <a className="marca" href="/" aria-label="Temura, início"><img src="/brand/temura-simbolo-branco.png" alt="" /><span>temura<sup>®</sup></span></a>
+      <Aviso Titulo="h1" />
+    </main>
+  );
+}
