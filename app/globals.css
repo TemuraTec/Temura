@@ -130,8 +130,7 @@
   details:first-of-type { border-top:1px solid var(--linha); margin-top:48px; }
   summary { display:flex; justify-content:space-between; gap:20px; align-items:center; min-height:72px; padding:16px 0; cursor:pointer; list-style:none; font-weight:600; font-size:19px; color:var(--titulo); }
   summary::-webkit-details-marker { display:none; }
-  summary::after { content:'+'; font-size:28px; font-weight:400; flex:none; }
-  details[open] summary::after { content:'−'; }
+  summary::after { flex:none; }
   details p { max-width:620px; padding-bottom:24px; }
 
   /* 05 */
@@ -689,3 +688,16 @@ body > footer { margin-top:0; padding-bottom:32px; }
     @keyframes mancha { to { transform:translateY(110px); } }
   }
 }
+
+/* Dúvidas: o + vira − e a resposta entra de leve enquanto o bloco abre (altura em casca.tsx) */
+summary::after { content:''; width:16px; height:16px; background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat, linear-gradient(currentColor,currentColor) center/2px 100% no-repeat; transition:background-size .35s cubic-bezier(.22,1,.36,1), transform .35s cubic-bezier(.22,1,.36,1); }
+details[open]:not(.fechando) summary::after { background-size:100% 2px, 2px 0; transform:rotate(180deg); }
+details > p { transition:opacity .2s; }
+details.fechando > p { opacity:0; }
+@media (prefers-reduced-motion: no-preference) {
+  details[open]:not(.fechando) > p { animation:resposta .45s cubic-bezier(.22,1,.36,1) backwards; }
+  details[open]:not(.fechando) > p:nth-of-type(2) { animation-delay:.05s; }
+  details[open]:not(.fechando) > p:nth-of-type(n+3) { animation-delay:.1s; }
+}
+@media (prefers-reduced-motion: reduce) { summary::after, details > p { transition:none !important; } }
+@keyframes resposta { from { opacity:0; transform:translateY(-10px); } }

@@ -25,6 +25,38 @@ export function Casca({ children }: { children: ReactNode }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const trocando = useRef(false);
 
+  // As dúvidas abrem e fecham deslizando. Sem JavaScript ou com "reduzir movimento", abrem na hora.
+  useEffect(() => {
+    const emCurso = new WeakMap<HTMLDetailsElement, Animation>();
+    const aoClicar = (e: MouseEvent) => {
+      const pergunta = (e.target as Element).closest?.("summary");
+      const item = pergunta?.parentElement;
+      if (!pergunta || !(item instanceof HTMLDetailsElement)) return;
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      e.preventDefault();
+      const abrir = !item.open || item.classList.contains("fechando");
+      const de = item.offsetHeight; // vale também no meio de uma animação
+      emCurso.get(item)?.cancel();
+      item.classList.toggle("fechando", !abrir);
+      if (abrir) item.open = true;
+      const borda = item.offsetHeight - item.clientHeight;
+      const ate = abrir ? item.offsetHeight : pergunta.offsetHeight + borda;
+      const anima = item.animate(
+        { height: [`${de}px`, `${ate}px`], overflow: ["hidden", "hidden"] },
+        { duration: abrir ? 440 : 320, easing: "cubic-bezier(.4,0,.2,1)", fill: "forwards" },
+      );
+      emCurso.set(item, anima);
+      anima.onfinish = () => {
+        if (emCurso.get(item) !== anima) return; // outro toque já assumiu
+        if (!abrir) item.open = false;
+        item.classList.remove("fechando");
+        anima.cancel(); // devolve a altura natural
+      };
+    };
+    document.addEventListener("click", aoClicar);
+    return () => document.removeEventListener("click", aoClicar);
+  }, []);
+
   useEffect(() => {
     const destino = rota === "/" && ANCORAS[location.hash];
     if (destino) router.replace(destino);
