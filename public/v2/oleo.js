@@ -154,7 +154,8 @@
     ctxFundo.clearRect(0, 0, w, h);
     ctxFundo.drawImage(motor, 0, motor.height - h, w, h, 0, 0, w, h);
   } };
-  addEventListener('resize', () => { medirFundo(); solto.desenhar(0); });
+  let tempo = scrollY * FORCA_ROLAGEM;   // posição atual do líquido
+  addEventListener('resize', () => { medirFundo(); solto.desenhar(tempo); });
 
   const pocas = imagens.map(criar);
   if (!pocas.length) return;
@@ -167,17 +168,24 @@
   pocas.forEach(p => olho.observe(p.tela));
   pocas.push(solto);
 
-  let fluxo = scrollY * FORCA_ROLAGEM, antes = 0, ultimo = 0, laco = 0;
+  // os cartões de vidro refazem o desfoque a cada quadro do fundo: com eles na tela, o líquido só anda com a rolagem
+  let vidroNaTela = false;
+  const cartoes = document.querySelector('.carrossel');
+  if (cartoes) new IntersectionObserver(es => { vidroNaTela = es[es.length - 1].isIntersecting; }).observe(cartoes);
+
+  let fluxo = tempo, deriva = 0, antes = 0, ultimo = 0, laco = 0;
   function quadro(agora) {
     laco = requestAnimationFrame(quadro);
+    if (document.querySelector('dialog[open]')) return;   // janela aberta cobre o fundo
     const passo = Math.min(3, (agora - antes) / 16.7 || 1); antes = agora;
     const falta = scrollY * FORCA_ROLAGEM - fluxo;
     fluxo += falta * (1 - Math.pow(1 - INERCIA, passo));
     // sem rolagem, poucos quadros bastam
-    if (Math.abs(falta) < .01 && agora - ultimo < PAUSA_PARADO) return;
+    if (Math.abs(falta) < .01 && (vidroNaTela || agora - ultimo < PAUSA_PARADO)) return;
+    deriva += Math.min(100, agora - ultimo) / 1000 * DERIVA;   // o teto evita um salto ao voltar de uma pausa
     ultimo = agora;
-    const t = fluxo + agora / 1000 * DERIVA;
-    pocas.forEach(p => p.visivel && p.desenhar(t));
+    tempo = fluxo + deriva;
+    pocas.forEach(p => p.visivel && p.desenhar(tempo));
   }
   pocas.forEach(p => p.desenhar(fluxo));
   // aba escondida: o laço para de vez e recomeça quando ela volta
