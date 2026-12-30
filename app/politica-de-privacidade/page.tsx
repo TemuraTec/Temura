@@ -14,8 +14,12 @@ export const metadata: Metadata = {
 export default function Politica() {
   return (
     <main className="pagina-aviso">
-      <a className="marca" href="/" aria-label="Temura, início"><img src="/brand/temura-simbolo-branco.png" alt="" /><span>temura<sup>®</sup></span></a>
+      <div className="aviso-topo">
+        <a className="marca" href="/" aria-label="Temura, início"><img src="/brand/temura-simbolo-branco.png" alt="" /><span>temura<sup>®</sup></span></a>
+        <a className="elo" href="/">Voltar ao site</a>
+      </div>
       <Aviso Titulo="h1" />
+      <a className="botao" href="/">Voltar ao site <span className="seta" aria-hidden="true">←&#xFE0E;</span></a>
     </main>
   );
 }
