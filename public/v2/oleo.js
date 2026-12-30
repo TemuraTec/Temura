@@ -17,8 +17,8 @@
   const DESCANSA = 3800, FREIA = 1000;    // ms sem rolagem até o líquido começar a parar, e quanto leva parando (até 5 s: WCAG 2.2.2)
 
   // ONDA (troca de página): nasce no toque, cobre a tela e passa
-  const ONDA_COBRE = 420;        // ms até cobrir tudo
-  const ONDA_PASSA = 540;        // ms para revelar a página nova
+  const ONDA_COBRE = 550;        // ms até cobrir tudo
+  const ONDA_PASSA = 700;        // ms para revelar a página nova
   const ONDA_RESOLUCAO = CELULAR ? .4 : .45;
 
   // um formato por posição; a semente de cada poça vem do data-sem no HTML
