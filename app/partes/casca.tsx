@@ -43,7 +43,7 @@ export function Casca({ children }: { children: ReactNode }) {
       const ate = abrir ? item.offsetHeight : pergunta.offsetHeight + borda;
       const anima = item.animate(
         { height: [`${de}px`, `${ate}px`], overflow: ["hidden", "hidden"] },
-        { duration: abrir ? 440 : 320, easing: "cubic-bezier(.4,0,.2,1)", fill: "forwards" },
+        { duration: abrir ? 300 : 240, easing: "cubic-bezier(.2,.8,.2,1)", fill: "forwards" },
       );
       emCurso.set(item, anima);
       anima.onfinish = () => {

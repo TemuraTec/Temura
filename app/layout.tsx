@@ -37,6 +37,9 @@ export const metadata: Metadata = {
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="pt-BR" data-scroll-behavior="smooth">
+      <head>
+        {["Archivo", "DMSans"].map((f) => <link key={f} rel="preload" href={`/v2/fonts/${f}-normal-latin.woff2`} as="font" type="font/woff2" crossOrigin="anonymous" />)}
+      </head>
       <body>
         {children}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(dados) }} />

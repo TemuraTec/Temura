@@ -15,8 +15,8 @@
   const PAUSA_PARADO = CELULAR ? 62 : 32; // ms entre quadros sem rolagem (~15 ou ~30 por segundo)
 
   // ONDA (troca de página): nasce no toque, cobre a tela e passa
-  const ONDA_COBRE = 480;        // ms até cobrir tudo
-  const ONDA_PASSA = 620;        // ms para revelar a página nova
+  const ONDA_COBRE = 420;        // ms até cobrir tudo
+  const ONDA_PASSA = 540;        // ms para revelar a página nova
   const ONDA_RESOLUCAO = CELULAR ? .4 : .45;
 
   // um formato por posição; a semente de cada poça vem do data-sem no HTML
@@ -270,6 +270,14 @@
     })();
     setTimeout(acabar, ms + 250);
   });
+  // mesma curva do cubic-bezier() do CSS
+  const curva = (x1, y1, x2, y2) => k => {
+    const p = (a, b, s) => 3 * a * s * (1 - s) * (1 - s) + 3 * b * s * s * (1 - s) + s * s * s;
+    let de = 0, ate = 1;
+    for (let i = 0; i < 18; i++) { const m = (de + ate) / 2; if (p(x1, x2, m) < k) de = m; else ate = m; }
+    return p(y1, y2, (de + ate) / 2);
+  };
+  const VEM = curva(.7, 0, .2, 1), VAI = curva(.2, .8, .2, 1);
   const FOLGA = 330;   // quanto a borda ondula: com ela, a onda começa e termina fora da vista
   async function cobrir(x, y) {
     const W = innerWidth, H = innerHeight;
@@ -277,11 +285,11 @@
     cortina.width = Math.round(W * ONDA_RESOLUCAO); cortina.height = Math.round(H * ONDA_RESOLUCAO);
     caber(cortina.width, cortina.height);
     cortina.style.display = 'block';
-    await animar(ONDA_COBRE, k => !perdido && desenharOnda(-FOLGA / 2 + (onda.max + FOLGA / 2) * (1 - Math.pow(1 - k, 1.7)), -1e4));
+    await animar(ONDA_COBRE, k => !perdido && desenharOnda(-FOLGA / 2 + (onda.max + FOLGA / 2) * VEM(k), -1e4));
   }
   async function revelar() {
     if (!onda) return;
-    await animar(ONDA_PASSA, k => !perdido && desenharOnda(1e4, -FOLGA / 2 + (onda.max + FOLGA / 2) * (k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2)));
+    await animar(ONDA_PASSA, k => !perdido && desenharOnda(1e4, -FOLGA / 2 + (onda.max + FOLGA / 2) * VAI(k)));
     cortina.style.display = 'none';
     onda = null;
   }
