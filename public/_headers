@@ -4,3 +4,7 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+
+# Imagens ficam 1 ano guardadas no navegador: ao trocar uma, mude também o nome do arquivo.
+/v2/img/*
+  Cache-Control: public, max-age=31536000, immutable

@@ -1,27 +1,35 @@
 import type { Metadata } from "next";
 import "./globals.css";
-const titulo = "Temura | Marketing e tecnologia para profissionais de saúde";
+const titulo = "Sites e tráfego pago para clínicas e consultórios | Temura";
 const descricao = "Sites e tráfego pago para clínicas e profissionais de saúde. Atraia novos pacientes, fortaleça sua presença digital e construa uma agenda mais previsível.";
 const aoCompartilhar = titulo;
 // Dados estruturados: quem somos e o que fazemos, para os buscadores.
+const site = "https://temuratec.com.br/";
+const organizacao = { "@id": `${site}#organizacao` };
+const servico = (name: string, serviceType: string) => ({ "@type": "Service", name, serviceType, areaServed: "BR", provider: organizacao });
 const dados = {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  name: "Temura",
-  url: "https://temuratec.com.br/",
-  logo: "https://temuratec.com.br/android-chrome-512x512.png",
-  image: "https://temuratec.com.br/v2/img/compartilhar-saude-1200x630.png",
-  description: descricao,
-  areaServed: "BR",
-  audience: { "@type": "Audience", audienceType: "Clínicas e profissionais de saúde" },
-  knowsAbout: ["Site para clínica", "Landing page para clínica", "Tráfego pago para clínicas", "Marketing para clínicas"],
+  "@graph": [
+    {
+      "@type": "Organization",
+      ...organizacao,
+      name: "Temura",
+      url: site,
+      logo: `${site}android-chrome-512x512.png`,
+      description: "Sites e tráfego pago para clínicas e profissionais de saúde.",
+      areaServed: "BR",
+      sameAs: ["https://www.instagram.com/temuralabs/"],
+    },
+    { "@type": "WebSite", "@id": `${site}#site`, name: "Temura", url: site, inLanguage: "pt-BR", publisher: organizacao },
+    servico("Sites e landing pages para clínicas e profissionais de saúde", "Criação de sites"),
+    servico("Tráfego pago para clínicas e profissionais de saúde", "Gestão de tráfego pago"),
+  ],
 };
 export const metadata: Metadata = {
   title: titulo,
   description: descricao,
-  openGraph: { type: "website", locale: "pt_BR", url: "/", siteName: "Temura", title: aoCompartilhar, description: descricao, images: [{ url: "/v2/img/compartilhar-saude-1200x630.png", width: 1200, height: 630, alt: aoCompartilhar }] },
-  twitter: { card: "summary_large_image", title: aoCompartilhar, description: descricao, images: ["/v2/img/compartilhar-saude-1200x630.png"] },
-  robots: { index: true, follow: true },
+  openGraph: { type: "website", locale: "pt_BR", url: "/", siteName: "Temura", title: aoCompartilhar, description: descricao, images: [{ url: "/v2/img/compartilhar-saude-1200x630.jpg", width: 1200, height: 630, alt: aoCompartilhar }] },
+  twitter: { card: "summary_large_image", title: aoCompartilhar, description: descricao, images: ["/v2/img/compartilhar-saude-1200x630.jpg"] },
   metadataBase: new URL("https://temuratec.com.br"),
   alternates: { canonical: "/" },
   manifest: "/manifest.webmanifest",
