@@ -171,16 +171,19 @@ export function Casca({ children }: { children: ReactNode }) {
     }
   }, [menu]);
   const [recolhido, setRecolhido] = useState(false);
+  const [solto, setSolto] = useState(false); // a página saiu do topo: o menu vira barra de vidro
   const menuBotao = useRef<HTMLButtonElement>(null);
   const menuLista = useRef<HTMLElement>(null);
   useEffect(() => {
     let antes = window.scrollY;
     const rolar = () => {
       const y = window.scrollY;
+      setSolto(y > 12);
       if (Math.abs(y - antes) < 8 && y > 80) return;
       setRecolhido(y > 80 && y > antes);
       antes = y;
     };
+    rolar();
     window.addEventListener("scroll", rolar, { passive: true });
     return () => window.removeEventListener("scroll", rolar);
   }, []);
@@ -217,7 +220,8 @@ export function Casca({ children }: { children: ReactNode }) {
     <>
       <a className="pular" href="#conteudo">Pular para o conteúdo</a>
 
-      <header className={recolhido ? "recolhido" : undefined}>
+      <header className={`${recolhido ? "recolhido " : ""}${solto ? "solto" : ""}`}>
+        <span className="barra vidro" aria-hidden="true" />
         <Link className="marca" href="/" aria-label="Temura, início"><img src="/brand/temura-simbolo-branco.png" alt="" /><span>temura<sup>®</sup></span></Link>
         <nav aria-label="Principal">
           {doMenu.map((p) => <Link key={p.href} href={p.href} aria-current={atual(p.href)}>{p.nome}</Link>)}

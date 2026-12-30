@@ -614,14 +614,32 @@ footer :is(nav a, .elo) { display:inline-block; line-height:24px; }
 /* onda de óleo que troca de página (public/v2/oleo.js) */
 .onda { position:fixed; inset:0; z-index:60; display:none; width:100%; height:100%; }
 
-/* cabeçalho: acompanha a leitura, some ao descer e volta ao subir (no celular, quem faz isso é o botão do menu) */
+/* cabeçalho: acompanha a leitura. No tablet estreito some ao descer e volta ao subir (no celular, quem faz isso é o botão do menu) */
+.barra { display:none; }
 header a[aria-current="page"]:not(.conversar) { color:var(--titulo); text-decoration:underline; text-decoration-color:var(--acao); text-decoration-thickness:2px; text-underline-offset:9px; }
 .menu-lista a[aria-current="page"] { text-underline-offset:6px !important; }
 @media (min-width:601px) {
-  header { position:sticky; top:0; z-index:21; padding-block:20px; transition:transform .35s cubic-bezier(.2,.7,.2,1); }
+  header { position:sticky; top:0; z-index:21; padding-block:20px; }
+}
+@media (min-width:601px) and (max-width:800px) {
+  header { transition:transform .35s cubic-bezier(.2,.7,.2,1); }
   header::before { content:""; position:absolute; inset:0 0 -28px; z-index:-1; pointer-events:none; background:linear-gradient(to bottom, rgba(12,13,14,.92) 40%, transparent); }
   header.recolhido:not(:focus-within) { transform:translateY(-110%); }
 }
+/* computador: solto do topo, o menu se fecha numa barra de vidro que flutua sobre a página. A altura do
+   cabeçalho não muda, então o texto não pula; só a barra e as laterais se movem. */
+@media (min-width:801px) {
+  html { scroll-padding-top:96px; }
+  main section[id] { scroll-margin-top:-56px; } /* as seções já têm respiro no topo */
+  header { --lado:var(--margem); padding-inline:var(--lado); pointer-events:none; transition:padding .55s cubic-bezier(.3,1.25,.4,1); }
+  header > * { pointer-events:auto; }
+  header.solto { --lado:max(var(--margem), (100% - 1100px) / 2); }
+  .barra { display:block; position:absolute; z-index:-1; top:10px; bottom:10px; left:calc(var(--lado) - 24px); right:calc(var(--lado) - 15px); border-radius:999px; opacity:0; transform:translateY(-10px); transition:left .55s cubic-bezier(.3,1.25,.4,1), right .55s cubic-bezier(.3,1.25,.4,1), transform .55s cubic-bezier(.3,1.25,.4,1), opacity .2s ease; }
+  .solto .barra { opacity:1; transform:none; }
+  .marca { transform-origin:left center; transition:transform .55s cubic-bezier(.3,1.25,.4,1); }
+  .solto .marca { transform:scale(.86); }
+}
+@media (min-width:801px) and (prefers-reduced-motion:reduce) { header, .barra, .marca { transition:none; } }
 
 /* Início: dois caminhos logo na primeira tela */
 .escolhas { display:flex; flex-wrap:wrap; gap:14px; }
