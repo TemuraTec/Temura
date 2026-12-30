@@ -477,7 +477,8 @@ export default function Page() {
             </nav>
             <div className="rodape-fim">
               <span className="rotulo">© {new Date().getFullYear()} Temura. Todos os direitos reservados.</span>
-              <a className="elo" href="/politica-de-privacidade">Política de privacidade</a>
+              {/* o clique abre a janela; o endereço serve ao Google e a quem abre em outra aba */}
+              <a className="elo" href="/politica-de-privacidade" onClick={(e) => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); setPrivacy(true); }}>Política de privacidade</a>
             </div>
           </footer>
         </section>
