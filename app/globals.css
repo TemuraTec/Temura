@@ -663,7 +663,6 @@ header a[aria-current="page"]:not(.conversar) { color:var(--titulo); text-decora
 /* índice das páginas, em linhas separadas por fio, como os serviços */
 .indice { list-style:none; margin-top:64px; }
 .indice li { border-top:1px solid var(--linha); }
-.indice li:last-child { border-bottom:1px solid var(--linha); }
 .indice a { display:grid; grid-template-columns:56px minmax(0,1fr) minmax(0,1.25fr) auto; align-items:center; gap:14px clamp(12px,2.5vw,40px); padding:clamp(22px,2.4vw,36px) 0; transition:padding-left .35s cubic-bezier(.2,.7,.2,1); }
 .indice-nome, .a-seguir-nome { font:800 clamp(28px,3.4vw,56px)/1.05 'Archivo','Archivo reserva',sans-serif; font-stretch:122%; letter-spacing:-.022em; color:var(--titulo); text-shadow:0 2px 26px rgba(0,0,0,.75); }
 .indice-apoio { grid-column:2; grid-row:2; max-width:34em; font-size:16px; line-height:1.5; color:var(--rotulo); text-wrap:pretty; text-shadow:0 0 12px rgba(0,0,0,.8); }
@@ -712,7 +711,9 @@ main > .secao { padding-block:clamp(56px,5.5vw,104px) clamp(72px,7vw,120px); }
 .etapas .numeral { color:var(--acao); font:800 20px/1 'Archivo','Archivo reserva',sans-serif; }
 .etapas strong { color:var(--titulo); font:800 21px/1.2 'Archivo','Archivo reserva',sans-serif; font-stretch:122%; letter-spacing:-.02em; }
 .etapas p { grid-column:2; font-size:17px; }
-#etapas .saber { display:inline-block; margin-top:32px; }
+#etapas .botao { margin-top:36px; }
+/* o último item de cada lista não tem linha embaixo: a do bloco seguinte ficaria repetida, sem nada no meio */
+:is(.lista, .etapas, .indice) li:last-child, details:last-of-type { border-bottom:0; }
 .projeto-largo { position:relative; isolation:isolate; display:grid; gap:24px; padding:12px 12px 28px; border-radius:28px; }
 .projeto-largo > div { display:flex; flex-direction:column; align-items:flex-start; padding-inline:8px; }
 .projeto-largo .selos { margin:0; }

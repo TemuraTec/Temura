@@ -25,7 +25,7 @@ export function ComoFunciona({ fecho }: { fecho?: string }) {
               ))}
             </ol>
             {fecho && <p className="abre">{fecho}</p>}
-            <Link className="saber" href="/sobre#processo">{fecho ? "Conhecer a Temura" : "Ver como funciona"}</Link>
+            <Link className="botao vazado" href="/sobre#processo">{fecho ? "Conhecer a Temura" : "Ver como funciona"} <span className="seta" aria-hidden="true">↗&#xFE0E;</span></Link>
           </div>
         </div>
       </Fluxo>
