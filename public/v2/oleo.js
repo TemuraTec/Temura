@@ -14,6 +14,11 @@
   const RESOLUCAO = CELULAR ? .45 : .7;   // fração do tamanho da imagem
   const PAUSA_PARADO = CELULAR ? 62 : 32; // ms entre quadros sem rolagem (~15 ou ~30 por segundo)
 
+  // ONDA (troca de página): nasce no toque, cobre a tela e passa
+  const ONDA_COBRE = 480;        // ms até cobrir tudo
+  const ONDA_PASSA = 620;        // ms para revelar a página nova
+  const ONDA_RESOLUCAO = CELULAR ? .4 : .45;
+
   // um formato por posição; a semente de cada poça vem do data-sem no HTML
   // P = [centro x, centro y, raio x, raio y]; livres = [esquerda, direita, cima, baixo]
   const POCAS = {
@@ -26,7 +31,8 @@
   const VERT = `#version 300 es
   in vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }`;
 
-  const FRAG = `#version 300 es
+  // funções comuns ao fundo e à onda
+  const COMUM = `#version 300 es
   precision highp float; precision highp int;
   uniform vec2 tam, tela; uniform vec4 P, livres; uniform int sem; uniform float t, desl, solto;
   out vec4 cor;
@@ -58,6 +64,9 @@
     float p = mod(d/70., 8.); int i = int(p) % 8;
     return mix(R[i], R[(i+1)%8], smoothstep(0.,1.,fract(p)));
   }
+`;
+
+  const FRAG = COMUM + `
   void main(){
     vec2 px = vec2(gl_FragCoord.x, tela.y - gl_FragCoord.y) * (tam/tela);
     float x = px.x, y = px.y;
@@ -89,15 +98,38 @@
     cor = vec4(rgb*a, a);
   }`;
 
+  // onda: anel de óleo entre duas bordas que crescem a partir do toque; as cores vivas ficam só perto das bordas
+  const FRAG_ONDA = COMUM + `
+  uniform vec4 onda;   // x, y do toque; raio da frente; raio de trás
+  void main(){
+    vec2 px = vec2(gl_FragCoord.x, tela.y - gl_FragCoord.y) * (tam/tela);
+    vec2 uv = vec2((px.x*.92+px.y*.39)/760., (px.y*.92-px.x*.39)/430.);
+    float qx = fbm(uv + vec2(.55,.20)*t, sem, 2);
+    float qy = fbm(uv + vec2(5.2,1.3) + vec2(-.25,.45)*t, sem+9, 2);
+    float rx = fbm(uv + 3.2*vec2(qx,qy) + vec2(1.7,9.2), sem+17, 2);
+    float ry = fbm(uv + 3.2*vec2(qx,qy) + vec2(8.3,2.8), sem+23, 2);
+    float f = fbm(uv + 3.0*vec2(rx), sem+31, 3);
+    float d = length(px - onda.xy) + (rx - .5)*420. + (ry - .5)*180.;
+    float a = smoothstep(onda.z, onda.z - 26., d) * smoothstep(onda.w - 26., onda.w, d);
+    float borda = max(smoothstep(300., 0., onda.z - d), smoothstep(300., 0., d - onda.w));
+    float cor1 = 120. + f*1750. + rx*380.;
+    vec3 c = mix(filmeEscuro(cor1)*.62, filme(cor1), borda*.85);
+    c += pow(1.-abs(sin(f*21.+qy*7.)), 14.) * smoothstep(.42,.70,ry) * 85. * borda;
+    c = clamp((c + rnd(ivec2(px), 73)*7.)/255., 0., 1.);
+    cor = vec4(c*a, a);
+  }`;
+
   // um único contexto WebGL desenha todas as poças; cada uma recebe a cópia num canvas comum
   // (navegadores de celular limitam quantos contextos WebGL uma página pode ter)
   const motor = document.createElement('canvas');
   const gl = motor.getContext('webgl2', { antialias: false, powerPreference: 'low-power' });
   if (!gl) return;
-  const imagens = [...document.querySelectorAll('img[data-oleo]')];
   const medida = img => [Math.round(img.getAttribute('width') * RESOLUCAO), Math.round(img.getAttribute('height') * RESOLUCAO)];
-  motor.width = Math.max(...imagens.map(i => medida(i)[0]));
-  motor.height = Math.max(...imagens.map(i => medida(i)[1]));
+  // o motor cresce até a maior peça que já precisou desenhar
+  function caber(w, h) {
+    if (motor.width < w) motor.width = w;
+    if (motor.height < h) motor.height = h;
+  }
   const ESCALA_SOLTO = CELULAR ? .4 : .45;
   const fundo = document.createElement('canvas');
   fundo.className = 'oleo-solto'; fundo.setAttribute('aria-hidden', 'true');
@@ -105,30 +137,35 @@
   const ctxFundo = fundo.getContext('2d');
   function medirFundo() {
     fundo.width = Math.round(innerWidth * ESCALA_SOLTO); fundo.height = Math.round(innerHeight * ESCALA_SOLTO);
-    if (motor.width < fundo.width) motor.width = fundo.width;
-    if (motor.height < fundo.height) motor.height = fundo.height;
+    caber(fundo.width, fundo.height);
   }
   medirFundo();
 
-  const prog = gl.createProgram();
-  for (const [tipo, fonte] of [[gl.VERTEX_SHADER, VERT], [gl.FRAGMENT_SHADER, FRAG]]) {
-    const s = gl.createShader(tipo); gl.shaderSource(s, fonte); gl.compileShader(s);
-    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { console.error(gl.getShaderInfoLog(s)); return; }
-    gl.attachShader(prog, s);
+  function programa(frag, nomes) {
+    const prog = gl.createProgram();
+    for (const [tipo, fonte] of [[gl.VERTEX_SHADER, VERT], [gl.FRAGMENT_SHADER, frag]]) {
+      const s = gl.createShader(tipo); gl.shaderSource(s, fonte); gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { console.error(gl.getShaderInfoLog(s)); return null; }
+      gl.attachShader(prog, s);
+    }
+    gl.bindAttribLocation(prog, 0, 'a');
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { console.error(gl.getProgramInfoLog(prog)); return null; }
+    return { prog, u: Object.fromEntries(nomes.map(n => [n, gl.getUniformLocation(prog, n)])) };
   }
-  gl.linkProgram(prog);
-  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { console.error(gl.getProgramInfoLog(prog)); return; }
-  gl.useProgram(prog);
+  const oleo = programa(FRAG, ['tam', 'tela', 'P', 'livres', 'sem', 't', 'desl', 'solto']);
+  const ondaGl = programa(FRAG_ONDA, ['tam', 'tela', 'sem', 't', 'onda']);
+  if (!oleo || !ondaGl) return;
+  const u = oleo.u;
+  gl.useProgram(oleo.prog);
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-  const a = gl.getAttribLocation(prog, 'a');
-  gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
-  const u = {};
-  for (const n of ['tam', 'tela', 'P', 'livres', 'sem', 't', 'desl', 'solto']) u[n] = gl.getUniformLocation(prog, n);
+  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
 
   function criar(img) {
     const cfg = POCAS[img.dataset.oleo], sem = +img.dataset.sem;
     const W = +img.getAttribute('width'), H = +img.getAttribute('height'), [w, h] = medida(img);
+    caber(w, h);
     const tela = document.createElement('canvas');
     tela.width = w; tela.height = h; tela.className = img.className; tela.setAttribute('aria-hidden', 'true');
     const ctx = tela.getContext('2d');
@@ -157,26 +194,33 @@
   let tempo = scrollY * FORCA_ROLAGEM;   // posição atual do líquido
   addEventListener('resize', () => { medirFundo(); solto.desenhar(tempo); });
 
-  const pocas = imagens.map(criar);
-  if (!pocas.length) return;
-  motor.addEventListener('webglcontextlost', () => pocas.forEach(p => { p.tela.remove(); p.img.style.display = ''; p.visivel = false; }));
-  motor.addEventListener('webglcontextlost', () => fundo.remove());
   // só desenha o que está na tela
+  let pocas = [];
   const olho = new IntersectionObserver(es => es.forEach(e => {
     const p = pocas.find(p => p.tela === e.target); if (p) p.visivel = e.isIntersecting;
   }), { rootMargin: '100px' });
-  pocas.forEach(p => olho.observe(p.tela));
-  pocas.push(solto);
-
   // os cartões de vidro refazem o desfoque a cada quadro do fundo: com eles na tela, o líquido só anda com a rolagem
   let vidroNaTela = false;
-  const cartoes = document.querySelector('.carrossel');
-  if (cartoes) new IntersectionObserver(es => { vidroNaTela = es[es.length - 1].isIntersecting; }).observe(cartoes);
+  const olhoVidro = new IntersectionObserver(es => { vidroNaTela = es[es.length - 1].isIntersecting; });
+  function lerPagina() {
+    olho.disconnect(); olhoVidro.disconnect(); vidroNaTela = false;
+    pocas = [...document.querySelectorAll('img[data-oleo]')].map(criar);
+    pocas.forEach(p => olho.observe(p.tela));
+    pocas.push(solto);
+    const cartoes = document.querySelector('.carrossel');
+    if (cartoes) olhoVidro.observe(cartoes);
+  }
+  lerPagina();
+  motor.addEventListener('webglcontextlost', () => {
+    pocas.forEach(p => { if (p.img) { p.tela.remove(); p.img.style.display = ''; } p.visivel = false; });
+    fundo.remove(); cortina.remove(); cancelAnimationFrame(laco); perdido = true;
+    delete window.oleo;   // sem óleo, as páginas trocam sem animação
+  });
 
-  let fluxo = tempo, deriva = 0, antes = 0, ultimo = 0, laco = 0;
+  let fluxo = tempo, deriva = 0, antes = 0, ultimo = 0, laco = 0, perdido = false;
   function quadro(agora) {
     laco = requestAnimationFrame(quadro);
-    if (document.querySelector('dialog[open]')) return;   // janela aberta cobre o fundo
+    if (document.querySelector('dialog[open]') || onda) return;   // janela aberta ou onda cobrindo o fundo
     const passo = Math.min(3, (agora - antes) / 16.7 || 1); antes = agora;
     const falta = scrollY * FORCA_ROLAGEM - fluxo;
     fluxo += falta * (1 - Math.pow(1 - INERCIA, passo));
@@ -191,9 +235,61 @@
   // aba escondida: o laço para de vez e recomeça quando ela volta
   function ligar() {
     cancelAnimationFrame(laco); antes = 0;
-    if (!document.hidden) laco = requestAnimationFrame(quadro);
+    if (!document.hidden && !perdido) laco = requestAnimationFrame(quadro);
   }
   document.addEventListener('visibilitychange', ligar);
   ligar();
-  window.oleo = { pocas, desenhar: t => pocas.forEach(p => p.desenhar(t)) };   // para conferência
+
+  /* TROCA DE PÁGINA (chamada em app/partes/casca.tsx): cobrir() → a página muda → atualizar() → revelar() */
+  const cortina = document.createElement('canvas');
+  cortina.className = 'onda'; cortina.setAttribute('aria-hidden', 'true');
+  document.body.append(cortina);
+  const ctxCortina = cortina.getContext('2d');
+  let onda = null;
+  function desenharOnda(frente, tras) {
+    const w = cortina.width, h = cortina.height;
+    gl.useProgram(ondaGl.prog);
+    gl.viewport(0, 0, w, h);
+    gl.uniform2f(ondaGl.u.tam, onda.W, onda.H); gl.uniform2f(ondaGl.u.tela, w, h);
+    gl.uniform1i(ondaGl.u.sem, 5); gl.uniform1f(ondaGl.u.t, onda.t + (performance.now() - onda.inicio) / 1000 * .35);
+    gl.uniform4f(ondaGl.u.onda, onda.x, onda.y, frente, tras);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    ctxCortina.clearRect(0, 0, w, h);
+    ctxCortina.drawImage(motor, 0, motor.height - h, w, h, 0, 0, w, h);
+    gl.useProgram(oleo.prog);
+  }
+  // anima de 0 a 1; o relógio à parte garante o fim mesmo se a aba for para segundo plano
+  const animar = (ms, passo) => new Promise(fim => {
+    const inicio = performance.now(); let feito = false;
+    const acabar = () => { if (!feito) { feito = true; passo(1); fim(); } };
+    (function q() {
+      if (feito) return;
+      const k = (performance.now() - inicio) / ms;
+      if (k >= 1) return acabar();
+      passo(k); requestAnimationFrame(q);
+    })();
+    setTimeout(acabar, ms + 250);
+  });
+  const FOLGA = 330;   // quanto a borda ondula: com ela, a onda começa e termina fora da vista
+  async function cobrir(x, y) {
+    const W = innerWidth, H = innerHeight;
+    onda = { x, y, W, H, t: tempo, inicio: performance.now(), max: Math.hypot(Math.max(x, W - x), Math.max(y, H - y)) + FOLGA };
+    cortina.width = Math.round(W * ONDA_RESOLUCAO); cortina.height = Math.round(H * ONDA_RESOLUCAO);
+    caber(cortina.width, cortina.height);
+    cortina.style.display = 'block';
+    await animar(ONDA_COBRE, k => !perdido && desenharOnda(-FOLGA / 2 + (onda.max + FOLGA / 2) * (1 - Math.pow(1 - k, 1.7)), -1e4));
+  }
+  async function revelar() {
+    if (!onda) return;
+    await animar(ONDA_PASSA, k => !perdido && desenharOnda(1e4, -FOLGA / 2 + (onda.max + FOLGA / 2) * (k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2)));
+    cortina.style.display = 'none';
+    onda = null;
+  }
+  function atualizar() {
+    lerPagina();
+    fluxo = scrollY * FORCA_ROLAGEM;   // página nova começa no topo: sem isto, o líquido correria até lá
+    tempo = fluxo + deriva;
+    pocas.forEach(p => p.desenhar(tempo));
+  }
+  window.oleo = { atualizar, cobrir, revelar, desenhar: t => pocas.forEach(p => p.desenhar(t)) };   // desenhar: para conferência
 })();

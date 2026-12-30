@@ -610,3 +610,82 @@ main :is(p, li, summary, .projeto-texto) { text-wrap:balance; }
 .pagina-aviso p { margin-bottom:14px; }
 /* área de toque dos links do rodapé: mínimo de 24px */
 footer :is(nav a, .elo) { display:inline-block; line-height:24px; }
+
+/* ===== SITE EM PÁGINAS (30/12/2026) ===== */
+/* onda de óleo que troca de página (public/v2/oleo.js) */
+.onda { position:fixed; inset:0; z-index:60; display:none; width:100%; height:100%; }
+
+/* cabeçalho: acompanha a leitura, some ao descer e volta ao subir (no celular, quem faz isso é o botão do menu) */
+header a[aria-current="page"]:not(.conversar) { color:var(--titulo); text-decoration:underline; text-decoration-color:var(--acao); text-decoration-thickness:2px; text-underline-offset:9px; }
+.menu-lista a[aria-current="page"] { text-underline-offset:6px !important; }
+@media (min-width:601px) {
+  header { position:sticky; top:0; z-index:21; padding-block:20px; transition:transform .35s cubic-bezier(.2,.7,.2,1); }
+  header::before { content:""; position:absolute; inset:0 0 -28px; z-index:-1; pointer-events:none; background:linear-gradient(to bottom, rgba(12,13,14,.92) 40%, transparent); }
+  header.recolhido:not(:focus-within) { transform:translateY(-110%); }
+}
+
+/* Início: dois caminhos logo na primeira tela */
+.escolhas { display:flex; flex-wrap:wrap; gap:14px; }
+.botao.vazado { background:rgba(12,13,14,.55); box-shadow:inset 0 0 0 1.5px rgba(244,243,239,.45); color:var(--titulo); }
+.botao.vazado .seta { background:var(--acao); color:#fff; }
+.botao.vazado:hover { box-shadow:inset 0 0 0 1.5px var(--acao); }
+
+/* índice das páginas, em linhas separadas por fio, como os serviços */
+.indice { list-style:none; margin-top:64px; }
+.indice li { border-top:1px solid var(--linha); }
+.indice li:last-child { border-bottom:1px solid var(--linha); }
+.indice a { display:grid; grid-template-columns:56px minmax(0,1.1fr) minmax(0,1fr) auto; align-items:center; gap:clamp(12px,2.5vw,40px); padding:clamp(22px,2.4vw,36px) 0; transition:padding-left .35s cubic-bezier(.2,.7,.2,1); }
+.indice-nome, .a-seguir-nome { font:800 clamp(28px,3.4vw,56px)/1.05 'Archivo',sans-serif; font-stretch:122%; letter-spacing:-.022em; color:var(--titulo); text-shadow:0 2px 26px rgba(0,0,0,.75); }
+.indice-frase { text-wrap:balance; text-shadow:0 0 12px rgba(0,0,0,.8); }
+.indice a:hover .seta, .a-seguir a:hover .seta { transform:rotate(45deg); }
+@media (hover:hover) { .indice a:hover { padding-left:18px; } }
+@media (min-width:861px) { #servicos > .conteudo > .indice { grid-column:1 / -1; } }
+@media (max-width:860px) {
+  .indice { margin-top:44px; }
+  .indice a { grid-template-columns:34px minmax(0,1fr) auto; }
+  .indice-frase { grid-column:2; grid-row:2; margin-top:-6px; font-size:16px; }
+  .indice .seta { grid-column:3; grid-row:1 / span 2; }
+}
+
+/* primeira tela das páginas internas */
+.hero.pagina { min-height:min(78svh,720px); padding-bottom:110px; }
+.hero.pagina .chamada { font-size:clamp(34px,5vw,72px); }
+.hero.pagina p { max-width:36em; }
+.hero.pagina .chamada:last-child { margin-bottom:0; }
+.pagina-servico .servico { margin-top:0; }
+.servico h2 { margin:14px 0 24px; }
+.secao .titulo-contato { margin-top:24px; }
+#contato h1 { font-size:clamp(32px,3.9vw,60px); text-wrap:balance; }
+#projetos .carrossel { margin-top:0; }
+main > .secao { padding-block:clamp(56px,5.5vw,104px) clamp(72px,7vw,120px); }
+@media (min-width:861px) {
+  #projetos > .conteudo { display:block; }
+  .servico > div > h2 { grid-row:1; margin:0 0 24px; }
+  main .servico h2 { font-size:clamp(28px,2.5vw,46px); }
+}
+@media (max-width:600px) {
+  .hero.pagina { min-height:0; padding-top:72px; padding-bottom:104px; }
+  .hero.pagina .chamada { font-size:clamp(31px,9.2vw,40px); }
+  .escolhas { flex-direction:column; align-items:stretch; }
+  .escolhas .botao { justify-content:space-between; font-size:18px; }
+  .pagina-servico .servico { padding-bottom:0; border-top:0; padding-top:0; }
+}
+
+/* convite para a próxima página */
+.a-seguir { display:block; position:relative; z-index:2; padding-inline:var(--margem); }
+.a-seguir a { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:10px 20px; padding:clamp(32px,4vw,56px) 0; border-top:1px solid var(--linha); }
+.a-seguir .rotulo { grid-column:1; }
+.a-seguir .seta { grid-column:2; grid-row:1 / span 2; width:52px; height:52px; font-size:22px; }
+body > footer { margin-top:0; padding-bottom:32px; }
+
+/* blocos que sobem de leve quando aparecem (public/v2/titulos.js) */
+.anima .sobe { opacity:0; transform:translateY(22px); }
+.anima .sobe.entrou { opacity:1; transform:none; transition:opacity .5s ease-out var(--atraso,0ms), transform .6s cubic-bezier(.2,.7,.2,1) var(--atraso,0ms); }
+.anima .sobe.feito { transition:none; }
+/* a mancha do topo desce um pouco mais devagar que o texto; onde o navegador não souber fazer, ela só rola junto */
+@supports (animation-timeline:scroll()) {
+  @media (prefers-reduced-motion:no-preference) {
+    .hero .poca-topo { animation:mancha linear both; animation-timeline:scroll(); animation-range:0 90vh; }
+    @keyframes mancha { to { transform:translateY(110px); } }
+  }
+}
