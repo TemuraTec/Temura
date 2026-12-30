@@ -2,8 +2,8 @@
    Nada prende a rolagem. A cada troca de página, a casca do site chama atualizar(). */
 (() => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
-  const TITULOS = 'main .hero .chamada, main h1:not(.rotulo), main h2, main h3';
-  const BLOCOS = 'main .corpo p, main .abre, main .servico p, main .lista li, main .ficha, main .indice li, main .passos li > p, main details, main .carrossel, main form > *, main .a-seguir';
+  const TITULOS = 'main .hero .chamada, main h1:not(.rotulo), main h2:not(.rotulo), main h3';
+  const BLOCOS = 'main .corpo p, main .abre, main .servico p, main .lista li, main .ficha, main .indice li, main .passos li > p, main details, main .carrossel, main .etapas li, main .projeto-largo, main form > *, main .a-seguir';
 
   const entrar = el => {
     el.classList.add('entrou');

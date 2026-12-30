@@ -207,7 +207,7 @@
     pocas = [...document.querySelectorAll('img[data-oleo]')].map(criar);
     pocas.forEach(p => olho.observe(p.tela));
     pocas.push(solto);
-    const cartoes = document.querySelector('.carrossel');
+    const cartoes = document.querySelector('.carrossel, .projeto-largo');
     if (cartoes) olhoVidro.observe(cartoes);
   }
   lerPagina();

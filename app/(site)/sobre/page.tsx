@@ -4,7 +4,7 @@ import { ASeguir } from "../../partes/a-seguir";
 import { Duvidas } from "../../partes/duvidas";
 import { metadados } from "../../partes/metadados";
 
-export const metadata = metadados("/sobre", "A Temura e como funciona o nosso trabalho | Temura", "Marketing e tecnologia para fazer crescer quem cuida de pessoas. Conheça a Temura e as etapas do trabalho: entender, direcionar e fazer acontecer.");
+export const metadata = metadados("/sobre", "Como funciona o nosso trabalho | Temura", "Marketing e tecnologia para fazer crescer quem cuida de pessoas. Conheça a Temura e as etapas do trabalho: entender, direcionar e fazer acontecer.");
 
 export default function Sobre() {
   return (

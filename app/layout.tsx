@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { preload } from "react-dom";
 import "./globals.css";
 const titulo = "Sites e tráfego pago para clínicas e consultórios | Temura";
 const descricao = "Sites e tráfego pago para clínicas e profissionais de saúde. Atraia novos pacientes, fortaleça sua presença digital e construa uma agenda mais previsível.";
@@ -6,7 +7,7 @@ const aoCompartilhar = titulo;
 // Dados estruturados: quem somos e o que fazemos, para os buscadores.
 const site = "https://temuratec.com.br/";
 const organizacao = { "@id": `${site}#organizacao` };
-const servico = (name: string, serviceType: string) => ({ "@type": "Service", name, serviceType, areaServed: "BR", provider: organizacao });
+const servico = (name: string, serviceType: string, pagina: string) => ({ "@type": "Service", name, url: site + pagina, serviceType, areaServed: "BR", provider: organizacao });
 const dados = {
   "@context": "https://schema.org",
   "@graph": [
@@ -21,8 +22,8 @@ const dados = {
       sameAs: ["https://www.instagram.com/temuralabs/"],
     },
     { "@type": "WebSite", "@id": `${site}#site`, name: "Temura", url: site, inLanguage: "pt-BR", publisher: organizacao },
-    servico("Sites e landing pages para clínicas e profissionais de saúde", "Criação de sites"),
-    servico("Tráfego pago para clínicas e profissionais de saúde", "Gestão de tráfego pago"),
+    servico("Sites e landing pages para clínicas e profissionais de saúde", "Criação de sites", "criacao-de-sites-para-clinicas"),
+    servico("Tráfego pago para clínicas e profissionais de saúde", "Gestão de tráfego pago", "trafego-pago-para-clinicas"),
   ],
 };
 export const metadata: Metadata = {
@@ -35,11 +36,9 @@ export const metadata: Metadata = {
   manifest: "/manifest.webmanifest",
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
+  for (const f of ["Archivo", "DMSans"]) preload(`/v2/fonts/${f}-normal-latin.woff2`, { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
   return (
     <html lang="pt-BR" data-scroll-behavior="smooth">
-      <head>
-        {["Archivo", "DMSans"].map((f) => <link key={f} rel="preload" href={`/v2/fonts/${f}-normal-latin.woff2`} as="font" type="font/woff2" crossOrigin="anonymous" />)}
-      </head>
       <body>
         {children}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(dados) }} />

@@ -1,18 +1,22 @@
+import Link from "next/link";
 import { Fluxo } from "../../fluxo";
 import { Abertura } from "../../partes/abertura";
 import { ASeguir } from "../../partes/a-seguir";
+import { ComoFunciona } from "../../partes/como-funciona";
 import { Contato } from "../../partes/contato";
 import { Duvidas } from "../../partes/duvidas";
 import { metadados } from "../../partes/metadados";
+import { ProjetoVitoria } from "../../partes/projeto-vitoria";
 
-export const metadata = metadados("/criacao-de-sites-para-clinicas", "Criação de sites para clínicas e profissionais de saúde | Temura", "Sites e landing pages para clínicas: apresente seu trabalho, transmita confiança, esclareça dúvidas e facilite novos agendamentos.");
+export const metadata = metadados("/criacao-de-sites-para-clinicas", "Criação de sites para clínicas e profissionais de saúde | Temura", "Sites para clínicas e profissionais de saúde, feitos para apresentar seu trabalho, transmitir confiança, esclarecer dúvidas e facilitar agendamentos.");
 
 export default function Sites() {
   return (
     <>
-      <Abertura n="02" sem={23} rotulo="Sites & Landing Pages" titulo="Sites e landing pages para clínicas.">
+      <Abertura n="02" sem={23} rotulo="Sites & Landing Pages" titulo="Criação de sites para clínicas e profissionais de saúde.">
         <p>Enquanto você atende seus pacientes, seu site pode apresentar seu trabalho, transmitir confiança, esclarecer dúvidas e facilitar novos agendamentos.</p>
         <a className="botao" href="#contato">Quero um site que trabalhe por mim <span className="seta" aria-hidden="true">↗&#xFE0E;</span></a>
+        <p className="assinatura">Somos a <Link href="/sobre">Temura</Link>: marketing e tecnologia para quem cuida de pessoas.</p>
       </Abertura>
       <section className="secao pagina-servico">
         <Fluxo>
@@ -34,6 +38,11 @@ export default function Sites() {
           </div>
         </Fluxo>
       </section>
+      <ProjetoVitoria>
+        <h2>Um projeto no ar.</h2>
+        <p>Vitória Madureira, psicóloga. Site completo, com páginas próprias para a psicoterapia, a supervisão clínica e o workbook de ansiedade.</p>
+      </ProjetoVitoria>
+      <ComoFunciona fecho="Você não precisa contratar tudo. Precisa contratar o que realmente faz sentido para você." />
       <Duvidas de="sites" />
       <Contato servico="web" />
       <ASeguir n="02" />
