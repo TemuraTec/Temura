@@ -17,6 +17,9 @@ const doMenu = paginas.filter((p) => p.href !== "/" && p.href !== CONTATO);
 // links antigos do site de uma página só (#processo, #duvidas...) continuam levando ao lugar certo
 const ANCORAS: Record<string, string> = { "#estudio": "/sobre", "#projetos": "/projetos", "#processo": "/sobre#processo", "#duvidas": "/contato#duvidas", "#contato": CONTATO };
 
+/** Item do menu do celular: nome e uma linha que diz o que há na página. */
+const Item = ({ nome, linha }: { nome: string; linha: string }) => <span className="menu-item"><b>{nome}</b><small>{linha}</small></span>;
+
 /** Cabeçalho, rodapé, botão flutuante e a troca de página: ficam montados enquanto só o conteúdo muda. */
 export function Casca({ children }: { children: ReactNode }) {
   const rota = usePathname();
@@ -231,9 +234,9 @@ export function Casca({ children }: { children: ReactNode }) {
           <span className="riscos" aria-hidden="true"><i /><i /><i /></span>
         </button>
         <nav ref={menuLista} id="menu" className={`menu-lista vidro${menu ? " aberta" : ""}`} aria-label="Menu" onClick={(e) => { if ((e.target as Element).closest("a")) setMenu(false); }}>
-          <Link href="/" aria-current={atual("/")}>Início</Link>
-          {doMenu.map((p) => <Link key={p.href} href={p.href} aria-current={atual(p.href)}>{p.nome}</Link>)}
-          <Link className="menu-contato" href={CONTATO} aria-current={atual(CONTATO)}>Vamos conversar<span className="seta" aria-hidden="true">↗&#xFE0E;</span></Link>
+          <Link href="/" aria-current={atual("/")}><Item {...paginas[0]} /></Link>
+          {doMenu.map((p) => <Link key={p.href} href={p.href} aria-current={atual(p.href)}><Item {...p} /></Link>)}
+          <Link className="menu-contato" href={CONTATO} aria-current={atual(CONTATO)}><Item nome="Vamos conversar" linha={paginas[5].linha} /><span className="seta" aria-hidden="true">↗&#xFE0E;</span></Link>
         </nav>
       </header>
 

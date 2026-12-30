@@ -10,7 +10,7 @@ export function ProjetoVitoria({ children }: { children: ReactNode }) {
         <article className="projeto-largo vidro">
           <span className="tela"><img src="/v2/img/projetos/vitoria-madureira.webp" alt="" width="800" height="500" loading="lazy" decoding="async" /></span>
           <div>
-            <span className="selo no-ar">No ar</span>
+            <span className="selos"><span className="selo">Modelo Institucional</span><span className="selo no-ar">No ar</span></span>
             {children}
             <Link className="botao" href="/projetos">Ver o projeto <span className="seta" aria-hidden="true">↗&#xFE0E;</span></Link>
           </div>

@@ -468,6 +468,12 @@ footer .redes .rotulo { font-size:11px; }
   .menu-lista.aberta a:nth-child(4) { transition-delay:.52s; }
   .menu-lista.aberta a:nth-child(5) { transition-delay:.56s; }
   .menu-lista.aberta a:nth-child(6) { transition-delay:.6s; }
+  .menu-lista a { padding-block:9px; }
+  .menu-item { display:grid; gap:4px; }
+  .menu-item b { font:800 18px/1.15 'Archivo','Archivo reserva',sans-serif; font-stretch:122%; letter-spacing:-.02em; }
+  .menu-item small { font-size:14px; font-weight:400; line-height:1.3; color:rgba(244,243,239,.8); }
+  .menu-lista a[aria-current="page"] { text-decoration:none !important; }
+  .menu-lista a[aria-current="page"] b { text-decoration:underline 2px var(--acao); text-underline-offset:6px; }
   /* aberto, o botão vira só o "X" por cima da janela: o vidro passa a ser o da janela */
   .menu-botao { transition:opacity .25s ease, transform .25s ease, visibility 0s, background .15s ease .55s, border-color .15s ease .55s, box-shadow .15s ease .55s, -webkit-backdrop-filter 0s linear .62s, backdrop-filter 0s linear .62s; }
   .menu-botao[aria-expanded="true"] { background:transparent; border-color:transparent; box-shadow:none; -webkit-backdrop-filter:none; backdrop-filter:none; transition:background .1s ease, border-color .1s ease, box-shadow .1s ease; }
@@ -663,7 +669,7 @@ header a[aria-current="page"]:not(.conversar) { color:var(--titulo); text-decora
 .indice-apoio { grid-column:2; grid-row:2; max-width:34em; font-size:16px; line-height:1.5; color:var(--rotulo); text-wrap:pretty; text-shadow:0 0 12px rgba(0,0,0,.8); }
 .indice-frase { text-wrap:balance; text-shadow:0 0 12px rgba(0,0,0,.8); }
 .indice a:hover .seta, .a-seguir a:hover .seta { transform:rotate(45deg); }
-@media (min-width:1101px) and (max-width:1439px) { .projeto .selos { gap:6px; } .projeto .selo { padding:5px 9px; letter-spacing:.06em; } } /* etiquetas numa linha só: os nomes ficam alinhados */
+@media (max-width:600px), (min-width:1101px) and (max-width:1439px) { .projeto .selos { gap:5px; } .projeto .selo { padding:5px 8px; gap:6px; letter-spacing:.02em; } } /* etiquetas numa linha só: os nomes ficam alinhados */
 @media (hover:hover) { .indice a:hover { padding-left:18px; } }
 @media (min-width:861px) { #servicos > .conteudo > .indice { grid-column:1 / -1; } }
 @media (max-width:860px) {
@@ -709,6 +715,7 @@ main > .secao { padding-block:clamp(56px,5.5vw,104px) clamp(72px,7vw,120px); }
 #etapas .saber { display:inline-block; margin-top:32px; }
 .projeto-largo { position:relative; isolation:isolate; display:grid; gap:24px; padding:12px 12px 28px; border-radius:28px; }
 .projeto-largo > div { display:flex; flex-direction:column; align-items:flex-start; padding-inline:8px; }
+.projeto-largo .selos { margin:0; }
 .projeto-largo h2 { margin:18px 0 0; font-size:clamp(24px,2.3vw,36px); }
 .projeto-largo p { margin-top:16px; max-width:34em; }
 .projeto-largo .botao { margin-top:28px; }

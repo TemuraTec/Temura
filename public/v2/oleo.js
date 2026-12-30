@@ -14,6 +14,8 @@
   const RESOLUCAO = CELULAR ? .45 : .7;   // fração do tamanho da imagem
   const PAUSA_PARADO = CELULAR ? 62 : 32; // ms entre quadros sem rolagem (~15 ou ~30 por segundo)
 
+  const DESCANSA = 3800, FREIA = 1000;    // ms sem rolagem até o líquido começar a parar, e quanto leva parando (até 5 s: WCAG 2.2.2)
+
   // ONDA (troca de página): nasce no toque, cobre a tela e passa
   const ONDA_COBRE = 420;        // ms até cobrir tudo
   const ONDA_PASSA = 540;        // ms para revelar a página nova
@@ -218,15 +220,18 @@
   });
 
   let fluxo = tempo, deriva = 0, antes = 0, ultimo = 0, laco = 0, perdido = false;
+  let mexeu = performance.now();   // última rolagem ou troca de página
+  addEventListener('scroll', () => { mexeu = performance.now(); }, { passive: true });
   function quadro(agora) {
     laco = requestAnimationFrame(quadro);
     if (document.querySelector('dialog[open]') || onda) return;   // janela aberta ou onda cobrindo o fundo
     const passo = Math.min(3, (agora - antes) / 16.7 || 1); antes = agora;
     const falta = scrollY * FORCA_ROLAGEM - fluxo;
     fluxo += falta * (1 - Math.pow(1 - INERCIA, passo));
-    // sem rolagem, poucos quadros bastam
-    if (Math.abs(falta) < .01 && (vidroNaTela || agora - ultimo < PAUSA_PARADO)) return;
-    deriva += Math.min(100, agora - ultimo) / 1000 * DERIVA;   // o teto evita um salto ao voltar de uma pausa
+    const forca = Math.min(1, Math.max(0, 1 - (agora - mexeu - DESCANSA) / FREIA));   // 1 = solto, 0 = em repouso
+    // sem rolagem, poucos quadros bastam; em repouso, nenhum
+    if (Math.abs(falta) < .01 && (!forca || vidroNaTela || agora - ultimo < PAUSA_PARADO)) return;
+    deriva += Math.min(100, agora - ultimo) / 1000 * DERIVA * forca;   // o teto evita um salto ao voltar de uma pausa
     ultimo = agora;
     tempo = fluxo + deriva;
     pocas.forEach(p => p.visivel && p.desenhar(tempo));
@@ -294,6 +299,7 @@
     onda = null;
   }
   function atualizar() {
+    mexeu = performance.now();
     lerPagina();
     fluxo = scrollY * FORCA_ROLAGEM;   // página nova começa no topo: sem isto, o líquido correria até lá
     tempo = fluxo + deriva;

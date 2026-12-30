@@ -5,7 +5,7 @@ import { Fluxo } from "../fluxo";
 // Portfólio: sites que abrem numa janela dentro da página. O site da cliente só carrega no clique.
 type Projeto = { id: string; nome: string; area: string; modelo?: string; obra: boolean; url: string; endereco: string; img: string; texto: string };
 const projetos: Projeto[] = [
-  { id: "vitoria-madureira", nome: "Vitória Madureira", area: "Psicóloga", obra: false, url: "https://vitoriamadureira.com.br/", endereco: "vitoriamadureira.com.br", img: "/v2/img/projetos/vitoria-madureira.webp", texto: "Site completo para psicóloga, com páginas próprias para a psicoterapia, a supervisão clínica e o workbook de ansiedade." },
+  { id: "vitoria-madureira", nome: "Vitória Madureira", area: "Psicóloga", modelo: "Institucional", obra: false, url: "https://vitoriamadureira.com.br/", endereco: "vitoriamadureira.com.br", img: "/v2/img/projetos/vitoria-madureira.webp", texto: "Site completo para psicóloga, com páginas próprias para a psicoterapia, a supervisão clínica e o workbook de ansiedade." },
   { id: "eduarda-pro", nome: "Eduarda Barreiras", area: "Psicóloga", modelo: "Pro", obra: true, url: "https://eduarda-barreiras.netlify.app/", endereco: "eduarda-barreiras.netlify.app", img: "/v2/img/projetos/eduarda-pro.webp", texto: "A trajetória da Eduarda contada na rolagem, com fotos, movimento e contato direto pelo WhatsApp." },
   { id: "eduarda-basic", nome: "Eduarda Barreiras", area: "Psicóloga", modelo: "Basic", obra: true, url: "https://temuratec.github.io/Eduarda-Barreiras/", endereco: "temuratec.github.io/Eduarda-Barreiras", img: "/v2/img/projetos/eduarda-basic.webp", texto: "Página única, clara e direta: quem ela atende, como funciona e como agendar pelo WhatsApp." },
 ];
