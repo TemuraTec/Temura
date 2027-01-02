@@ -3,21 +3,21 @@ import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { getCountries, isSupportedCountry, parsePhoneNumberFromString, type CountryCode } from "libphonenumber-js/max";
 import { ddi, emailValido, exemplo, formatar, mascara, telefoneE164 } from "../../server/validation";
 
-// O erro aparece quando o cursor sai do campo. setCustomValidity também segura o envio.
+// O erro só aparece com o cursor fora do campo; ao voltar para corrigir, some. setCustomValidity também segura o envio.
 function useErro(mensagem: string) {
   const ref = useRef<HTMLInputElement>(null);
   const [saiu, setSaiu] = useState(false);
   useEffect(() => ref.current?.setCustomValidity(mensagem), [mensagem]);
-  return { ref, erro: saiu ? mensagem : "", onBlur: () => setSaiu(true) };
+  return { ref, erro: saiu ? mensagem : "", onFocus: () => setSaiu(false), onBlur: () => setSaiu(true) };
 }
 
 export function CampoEmail() {
   const [valor, setValor] = useState("");
-  const { ref, erro, onBlur } = useErro(valor && !emailValido(valor) ? "Digite um e-mail válido, como nome@exemplo.com." : "");
+  const { ref, erro, onFocus, onBlur } = useErro(valor && !emailValido(valor) ? "Digite um e-mail válido, como nome@exemplo.com." : "");
   return (
     <div className="campo">
       <label htmlFor="email">E-mail *</label>
-      <input ref={ref} id="email" type="email" name="email" autoComplete="email" placeholder="Seu melhor e-mail" required maxLength={254} value={valor} onChange={(e) => setValor(e.target.value)} onBlur={onBlur} aria-invalid={!!erro} aria-describedby="erro-email" />
+      <input ref={ref} id="email" type="email" name="email" autoComplete="email" placeholder="Seu melhor e-mail" required maxLength={254} value={valor} onChange={(e) => setValor(e.target.value)} onFocus={onFocus} onBlur={onBlur} aria-invalid={!!erro} aria-describedby="erro-email" />
       <span id="erro-email" className="erro" aria-live="polite">{erro}</span>
     </div>
   );
@@ -42,7 +42,7 @@ export function CampoTelefone() {
   const escolheu = useRef(false);
   const numero = telefoneE164(valor, pais);
   const nomeDoPais = new Intl.DisplayNames("pt-BR", { type: "region" }).of(pais);
-  const { ref, erro, onBlur } = useErro(valor && !numero ? `Número inválido para o país escolhido (${nomeDoPais}). Confira e tente de novo.` : "");
+  const { ref, erro, onFocus, onBlur } = useErro(valor && !numero ? `Número inválido para o país escolhido (${nomeDoPais}). Confira e tente de novo.` : "");
 
   // Sugere o país pelo IP; se falhar, ou se a pessoa já escolheu ou digitou, não mexe.
   useEffect(() => {
@@ -94,7 +94,7 @@ export function CampoTelefone() {
         <button type="button" className="ddi" aria-haspopup="listbox" aria-expanded={aberto} aria-label={`País e DDI: ${nomeDoPais} ${ddi(pais)}`} onClick={() => { setBusca(""); setAtivo(0); setAberto(!aberto); }}>
           <Bandeira pais={pais} /> {ddi(pais)} <span aria-hidden="true">▾</span>
         </button>
-        <input ref={ref} id="whatsapp" type="tel" autoComplete="tel" inputMode="tel" placeholder={exemplo(pais)} required maxLength={20} value={valor} onChange={(e) => digitar(e.target.value, e.target.selectionStart === e.target.value.length)} onBlur={() => { setValor(formatar(valor, pais)); onBlur(); }} aria-invalid={!!erro} aria-describedby="erro-whatsapp" />
+        <input ref={ref} id="whatsapp" type="tel" autoComplete="tel" inputMode="tel" placeholder={exemplo(pais)} required maxLength={20} value={valor} onChange={(e) => digitar(e.target.value, e.target.selectionStart === e.target.value.length)} onFocus={onFocus} onBlur={() => { setValor(formatar(valor, pais)); onBlur(); }} aria-invalid={!!erro} aria-describedby="erro-whatsapp" />
         {aberto && (
           <div className="paises">
             <input autoFocus role="combobox" aria-expanded="true" aria-controls="lista-paises" aria-activedescendant={opcoes[ativo] && "pais-" + opcoes[ativo].codigo} aria-label="Buscar país ou DDI" placeholder="Buscar país ou DDI" value={busca} onChange={(e) => { setBusca(e.target.value); setAtivo(0); }} onKeyDown={teclas} />
