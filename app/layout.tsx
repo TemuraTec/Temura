@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { preload } from "react-dom";
 import "./globals.css";
+import { Esqueleto } from "./partes/esqueleto";
 const titulo = "Sites e tráfego pago para clínicas e consultórios | Temura";
 const descricao = "Sites e tráfego pago para clínicas e profissionais de saúde. Atraia novos pacientes, fortaleça sua presença digital e construa uma agenda mais previsível.";
 const aoCompartilhar = titulo;
@@ -8,6 +9,8 @@ const aoCompartilhar = titulo;
 const site = "https://temuratec.com.br/";
 const organizacao = { "@id": `${site}#organizacao` };
 const servico = (name: string, serviceType: string, pagina: string) => ({ "@type": "Service", name, url: site + pagina, serviceType, areaServed: "BR", provider: organizacao });
+// Marca o fim do carregamento (scripts, fontes e imagens da primeira tela), e o esqueleto inicial sai.
+const carregou = `addEventListener("load",function(){document.documentElement.dataset.carregado=""})`;
 const dados = {
   "@context": "https://schema.org",
   "@graph": [
@@ -38,8 +41,11 @@ export const metadata: Metadata = {
 export default function Layout({ children }: { children: React.ReactNode }) {
   for (const f of ["Archivo", "DMSans"]) preload(`/v2/fonts/${f}-normal-latin.woff2`, { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
   return (
-    <html lang="pt-BR" data-scroll-behavior="smooth">
+    <html lang="pt-BR" data-scroll-behavior="smooth" suppressHydrationWarning>
       <body>
+        <Esqueleto classe="da-pagina inicial" />
+        <script dangerouslySetInnerHTML={{ __html: carregou }} />
+        <noscript><style>{".esqueleto.inicial{display:none}"}</style></noscript>
         {children}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(dados) }} />
       </body>

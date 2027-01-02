@@ -448,7 +448,33 @@ dialog.janela-projeto[open]::backdrop { animation:aparece .35s ease; }
 .janela-acao:hover { background:rgba(255,255,255,.2); }
 .janela-tela { position:relative; flex:1; background:#f3f2ef; }
 .janela-tela iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
-.carregando { position:absolute; inset:0; display:grid; place-items:center; color:#5b5f60; font-size:15px; }
+/* esqueleto: só aparece se a espera passar de .35s */
+.esqueleto { position:absolute; inset:0; display:flex; flex-direction:column; gap:6%; padding:7%; pointer-events:none; opacity:0; animation:esqueleto-entra .2s ease .35s forwards; }
+.esqueleto i { display:block; flex:none; height:5%; min-height:8px; border-radius:10px; background:linear-gradient(100deg, rgba(255,255,255,.07) 35%, rgba(255,255,255,.18) 50%, rgba(255,255,255,.07) 65%) 100% 0 / 300% 100%; animation:esqueleto-brilho 1.4s linear 40; }
+.esqueleto i:nth-child(1) { width:30%; }
+.esqueleto i:nth-child(2), .esqueleto i:nth-child(3) { width:78%; height:10%; }
+.esqueleto i:nth-child(3) { width:56%; }
+.esqueleto i:nth-child(4) { width:66%; }
+.esqueleto i:nth-child(5) { width:48%; }
+.esqueleto i:nth-child(6) { flex:1; width:100%; }
+.tela { position:relative; }
+.tela img { position:relative; z-index:1; }
+.esqueleto.do-site { background:var(--asfalto); padding:4%; gap:3%; }
+.esqueleto.da-pagina { position:fixed; z-index:61; gap:18px; padding:120px var(--margem) 48px; background:var(--asfalto); } /* por cima da onda (60) */
+.esqueleto.da-pagina i { height:14px; }
+.esqueleto.da-pagina i:nth-child(2), .esqueleto.da-pagina i:nth-child(3) { height:clamp(30px,5vw,56px); }
+.esqueleto.da-pagina i:nth-child(6) { flex:1; height:auto; }
+/* o cabeçalho do site: marca à esquerda, menu à direita */
+.esqueleto.da-pagina::before, .esqueleto.da-pagina::after { content:""; position:absolute; top:32px; height:30px; border-radius:999px; background:rgba(255,255,255,.09); }
+.esqueleto.da-pagina::before { left:var(--margem); width:130px; }
+.esqueleto.da-pagina::after { right:var(--margem); width:min(420px,14vw + 44px); }
+/* primeira abertura: sai quando a página termina de carregar; se algo travar, sai sozinho em 10s */
+.esqueleto.inicial { animation:esqueleto-entra .2s ease .35s forwards, esqueleto-sai .3s ease 10s forwards; }
+[data-carregado] .esqueleto.inicial { display:none; }
+@keyframes esqueleto-entra { to { opacity:1; } }
+@keyframes esqueleto-sai { to { opacity:0; visibility:hidden; } }
+@keyframes esqueleto-brilho { to { background-position:0 0; } }
+@media (prefers-reduced-motion:reduce) { .esqueleto i { animation:none; } }
 @media (max-width:600px) {
   dialog.janela-projeto { width:100vw; height:100dvh; border-radius:0; border:0; }
   .janela-barra { padding:calc(8px + env(safe-area-inset-top,0px)) 10px 8px 14px; gap:8px; }
@@ -666,6 +692,10 @@ header a[aria-current="page"]:not(.conversar) { color:var(--titulo); text-decora
   .marca { transform-origin:left center; transition:transform .55s cubic-bezier(.3,1.25,.4,1); }
   .solto .marca { transform:scale(.8); }
   .flutuante { display:none; } /* a barra já traz "Vamos conversar" */
+  /* seleção de vidro sob o mouse, só com o menu em barra */
+  header > nav:not(.menu-lista) { position:relative; z-index:0; }
+  .bolha { display:none; position:absolute; z-index:-1; top:50%; height:44px; margin-top:-22px; border-radius:999px; opacity:0; pointer-events:none; background:linear-gradient(160deg, rgba(255,255,255,.16), rgba(255,255,255,.05) 55%, rgba(255,255,255,.11)); border:1px solid rgba(255,255,255,.18); box-shadow:inset 0 1px 0 rgba(255,255,255,.35), inset 0 -8px 14px -10px rgba(255,255,255,.3); }
+  .solto .bolha { display:block; }
 }
 @media (min-width:801px) and (prefers-reduced-motion:reduce) { header, .barra, .marca { transition:none; } }
 
