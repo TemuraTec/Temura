@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
-import { getCountries, getCountryCallingCode, isSupportedCountry, parsePhoneNumberFromString, type CountryCode } from "libphonenumber-js/max";
-import { emailValido, mascara, telefoneE164 } from "../../server/validation";
+import { getCountries, isSupportedCountry, parsePhoneNumberFromString, type CountryCode } from "libphonenumber-js/max";
+import { ddi, emailValido, exemplo, formatar, mascara, telefoneE164 } from "../../server/validation";
 
 // O erro aparece quando o cursor sai do campo. setCustomValidity também segura o envio.
 function useErro(mensagem: string) {
@@ -29,7 +29,7 @@ const Bandeira = ({ pais }: { pais: string }) => <img src={`/v2/bandeiras/${pais
 function listaDePaises() {
   const nomes = new Intl.DisplayNames("pt-BR", { type: "region" });
   return getCountries()
-    .map((codigo) => ({ codigo, nome: nomes.of(codigo) ?? codigo, ddi: "+" + getCountryCallingCode(codigo) }))
+    .map((codigo) => ({ codigo, nome: nomes.of(codigo) ?? codigo, ddi: ddi(codigo) }))
     .sort((a, b) => (a.codigo === "BR" ? -1 : b.codigo === "BR" ? 1 : a.nome.localeCompare(b.nome, "pt-BR")));
 }
 
@@ -60,7 +60,7 @@ export function CampoTelefone() {
     const completo = v.startsWith("+") ? parsePhoneNumberFromString(v) : undefined;
     if (completo?.isValid() && completo.country) {
       setPais(completo.country);
-      setValor(completo.formatNational());
+      setValor(formatar(completo.nationalNumber, completo.country));
     } else setValor(cursorNoFim ? mascara(v, valor, pais) : v);
   }
 
@@ -69,7 +69,7 @@ export function CampoTelefone() {
   function escolher(codigo: CountryCode) {
     escolheu.current = true;
     setPais(codigo);
-    setValor(mascara(valor.replace(/\D/g, ""), "", codigo));
+    setValor(formatar(valor.replace(/\D/g, ""), codigo));
     setAberto(false);
     ref.current?.focus();
   }
@@ -91,10 +91,10 @@ export function CampoTelefone() {
     <div className="campo">
       <label htmlFor="whatsapp">WhatsApp *</label>
       <div className="fone" onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setAberto(false); }}>
-        <button type="button" className="ddi" aria-haspopup="listbox" aria-expanded={aberto} aria-label={`País e DDI: ${nomeDoPais} +${getCountryCallingCode(pais)}`} onClick={() => { setBusca(""); setAtivo(0); setAberto(!aberto); }}>
-          <Bandeira pais={pais} /> +{getCountryCallingCode(pais)} <span aria-hidden="true">▾</span>
+        <button type="button" className="ddi" aria-haspopup="listbox" aria-expanded={aberto} aria-label={`País e DDI: ${nomeDoPais} ${ddi(pais)}`} onClick={() => { setBusca(""); setAtivo(0); setAberto(!aberto); }}>
+          <Bandeira pais={pais} /> {ddi(pais)} <span aria-hidden="true">▾</span>
         </button>
-        <input ref={ref} id="whatsapp" type="tel" autoComplete="tel" inputMode="tel" placeholder={pais === "BR" ? "(DD) 90000-0000" : "Número com código de área"} required maxLength={20} value={valor} onChange={(e) => digitar(e.target.value, e.target.selectionStart === e.target.value.length)} onBlur={onBlur} aria-invalid={!!erro} aria-describedby="erro-whatsapp" />
+        <input ref={ref} id="whatsapp" type="tel" autoComplete="tel" inputMode="tel" placeholder={exemplo(pais)} required maxLength={20} value={valor} onChange={(e) => digitar(e.target.value, e.target.selectionStart === e.target.value.length)} onBlur={() => { setValor(formatar(valor, pais)); onBlur(); }} aria-invalid={!!erro} aria-describedby="erro-whatsapp" />
         {aberto && (
           <div className="paises">
             <input autoFocus role="combobox" aria-expanded="true" aria-controls="lista-paises" aria-activedescendant={opcoes[ativo] && "pais-" + opcoes[ativo].codigo} aria-label="Buscar país ou DDI" placeholder="Buscar país ou DDI" value={busca} onChange={(e) => { setBusca(e.target.value); setAtivo(0); }} onKeyDown={teclas} />

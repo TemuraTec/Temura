@@ -7,7 +7,9 @@ const carregar = async entrada => {
  return import('data:text/javascript;base64,' + Buffer.from(outputFiles[0].contents).toString('base64'));
 };
 const { default: worker } = await carregar('server/worker.ts');
-const { emailValido, telefoneE164, mascara } = await carregar('server/validation.ts');
+const { emailValido, telefoneE164, mascara, formatar, exemplo, ddi } = await carregar('server/validation.ts');
+const { getCountries, getExampleNumber } = await import('libphonenumber-js/max');
+const exemplos = (await import('libphonenumber-js/examples.mobile.json')).default;
 
 // Campos, do jeito que a tela usa
 assert.equal(emailValido('nome@exemplo.com'), true);
@@ -17,6 +19,31 @@ assert.equal(telefoneE164('(81) 3333-4444', 'BR'), '+558133334444', 'fixo també
 assert.equal(telefoneE164('(202) 555-0123', 'US'), '+12025550123');
 for (const ruim of ['', '81 9999', '(00) 99999-8888']) assert.equal(telefoneE164(ruim, 'BR'), null, ruim);
 assert.equal(mascara('81999998888', '', 'BR'), '(81) 99999-8888');
+// Exemplo dentro do campo, com 9 no lugar dos números
+assert.equal(exemplo('BR'), '(99) 99999-9999');
+assert.equal(exemplo('PT'), '999 999 999');
+assert.equal(exemplo('AI'), '999-9999');
+// DDI com o código de área, onde o país tem um só (ou poucos)
+assert.equal(ddi('BR'), '+55');
+assert.equal(ddi('US'), '+1');
+assert.equal(ddi('AI'), '+1 264');
+assert.equal(ddi('DO'), '+1 809/829/849');
+assert.equal(telefoneE164('235-1234', 'AI'), '+12642351234');
+assert.equal(telefoneE164('(264) 235-1234', 'AI'), '+12642351234', 'quem repete o 264 também passa');
+assert.equal(mascara('2642351234', '', 'AI'), '235-1234');
+// Ao sair do campo, o número entra no formato do país
+assert.equal(formatar('81999998888', 'BR'), '(81) 99999-8888');
+assert.equal(formatar('7400123456', 'GB'), '07400 123456');
+assert.equal(formatar('2015550123', 'US'), '(201) 555-0123');
+assert.equal(formatar('2351234', 'AI'), '235-1234');
+assert.equal(formatar('8199', 'BR'), mascara('8199', '', 'BR'), 'incompleto não some');
+// País por país: tem exemplo, e o número de exemplo vale depois de formatado
+const falhas = getCountries().filter(c => {
+ const n = getExampleNumber(c, exemplos);
+ const digitado = ddi(c).startsWith('+1 ') && !ddi(c).includes('/') ? n.nationalNumber.slice(3) : n.nationalNumber;
+ return !exemplo(c).includes('9') || telefoneE164(formatar(digitado, c), c) !== n.number;
+});
+assert.deepEqual(falhas, []);
 assert.equal(mascara('912345678', '', 'PT'), '912 345 678');
 assert.equal(mascara('(81', '(81)', 'BR'), '(81', 'apagar um símbolo da máscara não o recoloca');
 assert.equal(mascara('81abc', '81', 'BR').replace(/\D/g, ''), '81', 'letras não entram');
