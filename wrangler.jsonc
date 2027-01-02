@@ -1,7 +1,10 @@
 {
- "name":"temura-local",
- "main":"dist/server/index.js",
- "compatibility_date":"2026-09-18",
- "assets":{"directory":"dist/client","binding":"ASSETS","run_worker_first":true},
- "d1_databases":[{"binding":"DB","database_name":"temura-local","database_id":"00000000-0000-0000-0000-000000000001","migrations_dir":"drizzle"}]
+ "name": "temura",
+ "main": "server/worker.ts",
+ "compatibility_date": "2026-09-18",
+ // Mantém as variáveis criadas no painel quando houver novo deploy.
+ "keep_vars": true,
+ "assets": { "directory": "out", "binding": "ASSETS", "not_found_handling": "404-page", "run_worker_first": ["/api/*"] },
+ "ratelimits": [{ "name": "LIMITE", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }],
+ "observability": { "enabled": true }
 }

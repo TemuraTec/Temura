@@ -6,16 +6,13 @@
   "type": "module",
   "scripts": {
     "dev": "next dev --hostname 127.0.0.1",
-    "build": "next build --webpack && node scripts/build-worker.mjs",
+    "build": "next build --webpack",
     "build:site": "next build --webpack",
     "typecheck": "tsc --noEmit",
-    "db:generate": "drizzle-kit generate",
     "preview": "wrangler dev",
-    "preview:node": "node scripts/preview.mjs",
     "test": "node scripts/test-contact.mjs"
   },
   "dependencies": {
-    "drizzle-orm": "^0.44.0",
     "gsap": "^3.13.0",
     "lucide-react": "^0.468.0",
     "next": "^16.5.1",
@@ -24,11 +21,9 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^5.20260921.1",
     "@types/node": "^22.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
-    "drizzle-kit": "^0.31.0",
     "esbuild": "^0.25.0",
     "esbuild-wasm": "^0.28.2",
     "typescript": "^5.9.0",
