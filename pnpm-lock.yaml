@@ -8,9 +8,15 @@ importers:
 
   .:
     dependencies:
+      country-flag-icons:
+        specifier: ^1.6.22
+        version: 1.6.22
       gsap:
         specifier: ^3.13.0
         version: 3.15.0
+      libphonenumber-js:
+        specifier: ^1.13.19
+        version: 1.13.19
       lucide-react:
         specifier: ^0.468.0
         version: 0.468.0(react@19.3.0)
@@ -875,6 +881,9 @@ packages:
     resolution: {integrity: sha512-ei8Aos7ja0weRpFzJnEA9UHJ/7XQmqglbRwnf2ATjcB9Wq874VKH9kfjjirM6UhU2/E5fFYadylyhFldcqSidQ==}
     engines: {node: '>=18'}
 
+  country-flag-icons@1.6.22:
+    resolution: {integrity: sha512-yCKhjLWS/LOzwhhowiMDdjKqhCdWZSoF59NallmQdwqnidhmrrlFrPFgbu2GzhnuKqDtVhfFPwk14suoomsNvg==}
+
   csstype@3.2.3:
     resolution: {integrity: sha512-z1HGKcYy2xA8AGQfwrn0PAy+PB7X/GSj3UVJW9qKyn43xWa+gl5nXmU4qqLMRzWVLFC8KusUX8T/0kCiOYpAIQ==}
 
@@ -911,6 +920,9 @@ packages:
   kleur@4.1.5:
     resolution: {integrity: sha512-o+NO+8WrRiQEE4/7nwRJhN1HWpVmJm511pBHUxPLtp0BUISzlBplORYSmTclCnJvQq2tKu/sgl3xVpkc7ZWuQQ==}
     engines: {node: '>=6'}
+
+  libphonenumber-js@1.13.19:
+    resolution: {integrity: sha512-8M4x3urCocM+QsOy5jX4GQkWFBMCBQEw9GUO8ydnWmeiZhRV9cRLFAnDR/dkwEnlJWNGfe8sBL2/xaAiOf4yNw==}
 
   lucide-react@0.468.0:
     resolution: {integrity: sha512-6koYRhnM2N0GGZIdXzSeiNwguv1gt/FAjZOiPl76roBi3xKEXa4WmfpxgQwTTL4KipXjefrnf3oV4IsYhi4JFA==}
@@ -1600,6 +1612,8 @@ snapshots:
 
   cookie@1.1.1: {}
 
+  country-flag-icons@1.6.22: {}
+
   csstype@3.2.3: {}
 
   detect-libc@2.1.2: {}
@@ -1672,6 +1686,8 @@ snapshots:
   gsap@3.15.0: {}
 
   kleur@4.1.5: {}
+
+  libphonenumber-js@1.13.19: {}
 
   lucide-react@0.468.0(react@19.3.0):
     dependencies:

@@ -1,14 +1,23 @@
 "use client";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Fluxo } from "../fluxo";
+import { CampoEmail, CampoTelefone } from "./campos";
 import { PRIVACIDADE } from "./paginas";
 
 // servico: o que já vem escolhido em "O que você está buscando?" (cada página de serviço marca o seu)
+// Navegador sem field-sizing (CSS): a altura acompanha o texto por aqui.
+function crescer({ currentTarget: caixa }: { currentTarget: HTMLTextAreaElement }) {
+  if (CSS.supports("field-sizing", "content")) return;
+  caixa.style.height = "auto";
+  caixa.style.height = caixa.scrollHeight + "px";
+}
+
 export function Formulario({ servico = "" }: { servico?: "" | "web" | "ads" }) {
   const started = useRef(0);
   const key = useRef("");
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
   const [message, setMessage] = useState("");
+  const [envio, setEnvio] = useState(0); // troca a chave dos campos para limpá-los depois do envio
   useEffect(() => {
     started.current = Date.now();
     key.current = crypto.randomUUID();
@@ -49,6 +58,7 @@ export function Formulario({ servico = "" }: { servico?: "" | "web" | "ads" }) {
         );
       setStatus("success");
       form.reset();
+      setEnvio((n) => n + 1);
     } catch (error) {
       setStatus("error");
       setMessage(
@@ -66,8 +76,8 @@ export function Formulario({ servico = "" }: { servico?: "" | "web" | "ads" }) {
         <label>Seu nome *<input name="name" autoComplete="name" placeholder="Como podemos chamar você?" required minLength={2} maxLength={100} /></label>
         <label>Sua profissão ou especialidade *<input name="profession" placeholder="Sua área da saúde" required minLength={2} maxLength={120} /></label>
         <label>Clínica ou consultório<input name="company" autoComplete="organization" placeholder="Se aplicável" maxLength={120} /></label>
-        <label>WhatsApp *<input type="tel" name="whatsapp" autoComplete="tel" inputMode="tel" placeholder="DDD + número" required minLength={10} maxLength={20} pattern="[0-9 ()+\-]{10,20}" /></label>
-        <label>E-mail *<input type="email" name="email" autoComplete="email" placeholder="Seu melhor e-mail" required maxLength={254} /></label>
+        <CampoTelefone key={"tel" + envio} />
+        <CampoEmail key={"email" + envio} />
         <label>O que você está buscando? *
           <select name="service" required defaultValue={servico}>
             <option value="" disabled>Selecione</option>
@@ -77,7 +87,7 @@ export function Formulario({ servico = "" }: { servico?: "" | "web" | "ads" }) {
             <option value="talk">Ainda não sei. Preciso de orientação.</option>
           </select>
         </label>
-        <label className="inteiro">Conte um pouco sobre seu momento profissional *<textarea name="message" placeholder="Seus desafios, objetivos e o que gostaria de construir. Não inclua dados de pacientes." required minLength={10} maxLength={3000} /></label>
+        <label className="inteiro">Conte um pouco sobre seu momento profissional *<textarea key={"msg" + envio} rows={1} onInput={crescer} name="message" placeholder="Seus desafios, objetivos e o que gostaria de construir. Não inclua dados de pacientes." required minLength={10} maxLength={3000} /></label>
         <p className="inteiro">Não inclua informações ou dados pessoais de pacientes.</p>
         <label className="armadilha" aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
         <label className="inteiro aceite"><input type="checkbox" name="consent" required /><span>Concordo com o uso dos meus dados para responder a este contato, conforme o <a className="elo" href={PRIVACIDADE}>aviso de privacidade</a>.</span></label>
