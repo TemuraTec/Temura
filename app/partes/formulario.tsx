@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Fluxo } from "../fluxo";
+import { CampoEmail, CampoTelefone } from "./campos";
 import { PRIVACIDADE } from "./paginas";
 
 // servico: o que já vem escolhido em "O que você está buscando?" (cada página de serviço marca o seu)
@@ -9,6 +10,7 @@ export function Formulario({ servico = "" }: { servico?: "" | "web" | "ads" }) {
   const key = useRef("");
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
   const [message, setMessage] = useState("");
+  const [envio, setEnvio] = useState(0); // troca a chave dos campos para limpá-los depois do envio
   useEffect(() => {
     started.current = Date.now();
     key.current = crypto.randomUUID();
@@ -49,6 +51,7 @@ export function Formulario({ servico = "" }: { servico?: "" | "web" | "ads" }) {
         );
       setStatus("success");
       form.reset();
+      setEnvio((n) => n + 1);
     } catch (error) {
       setStatus("error");
       setMessage(
@@ -66,8 +69,8 @@ export function Formulario({ servico = "" }: { servico?: "" | "web" | "ads" }) {
         <label>Seu nome *<input name="name" autoComplete="name" placeholder="Como podemos chamar você?" required minLength={2} maxLength={100} /></label>
         <label>Sua profissão ou especialidade *<input name="profession" placeholder="Sua área da saúde" required minLength={2} maxLength={120} /></label>
         <label>Clínica ou consultório<input name="company" autoComplete="organization" placeholder="Se aplicável" maxLength={120} /></label>
-        <label>WhatsApp *<input type="tel" name="whatsapp" autoComplete="tel" inputMode="tel" placeholder="DDD + número" required minLength={10} maxLength={20} pattern="[0-9 ()+\-]{10,20}" /></label>
-        <label>E-mail *<input type="email" name="email" autoComplete="email" placeholder="Seu melhor e-mail" required maxLength={254} /></label>
+        <CampoTelefone key={"tel" + envio} />
+        <CampoEmail key={"email" + envio} />
         <label>O que você está buscando? *
           <select name="service" required defaultValue={servico}>
             <option value="" disabled>Selecione</option>

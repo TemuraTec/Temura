@@ -1,3 +1,4 @@
+import { parsePhoneNumberFromString } from 'libphonenumber-js/max';
 import { leadSchema } from './validation';
 
 // Envia os contatos do formulário para o e-mail da Temura via Resend.
@@ -37,7 +38,7 @@ export async function contato(request: Request, env: EnvContato) {
  const apiKey = env.RESEND_API_KEY; const to = env.CONTACT_TO_EMAIL;
  if (!apiKey || !to) { console.error('RESEND_API_KEY ou CONTACT_TO_EMAIL não configurados'); return json({ error: 'O formulário está temporariamente indisponível. Tente novamente em instantes.' }, 503); }
  const service = services[d.service];
- const rows: [string, string][] = [['Nome', d.name], ['Profissão ou especialidade', d.profession], ['WhatsApp', d.whatsapp], ['E-mail', d.email], ['Clínica ou consultório', d.company || '—'], ['Serviço', service]];
+ const rows: [string, string][] = [['Nome', d.name], ['Profissão ou especialidade', d.profession], ['WhatsApp', parsePhoneNumberFromString(d.whatsapp)?.formatInternational() ?? d.whatsapp], ['E-mail', d.email], ['Clínica ou consultório', d.company || '—'], ['Serviço', service]];
  const html = `<h2>Novo contato pelo site</h2><table cellpadding="6">${rows.map(([k, v]) => `<tr><td><strong>${k}</strong></td><td>${escape(v)}</td></tr>`).join('')}</table><h3>Mensagem</h3><p style="white-space:pre-wrap">${escape(d.message)}</p>`;
  const text = `${rows.map(([k, v]) => `${k}: ${v}`).join('\n')}\n\nMensagem:\n${d.message}`;
 
