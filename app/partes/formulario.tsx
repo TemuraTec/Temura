@@ -5,6 +5,13 @@ import { CampoEmail, CampoTelefone } from "./campos";
 import { PRIVACIDADE } from "./paginas";
 
 // servico: o que já vem escolhido em "O que você está buscando?" (cada página de serviço marca o seu)
+// Navegador sem field-sizing (CSS): a altura acompanha o texto por aqui.
+function crescer({ currentTarget: caixa }: { currentTarget: HTMLTextAreaElement }) {
+  if (CSS.supports("field-sizing", "content")) return;
+  caixa.style.height = "auto";
+  caixa.style.height = caixa.scrollHeight + "px";
+}
+
 export function Formulario({ servico = "" }: { servico?: "" | "web" | "ads" }) {
   const started = useRef(0);
   const key = useRef("");
@@ -80,7 +87,7 @@ export function Formulario({ servico = "" }: { servico?: "" | "web" | "ads" }) {
             <option value="talk">Ainda não sei. Preciso de orientação.</option>
           </select>
         </label>
-        <label className="inteiro">Conte um pouco sobre seu momento profissional *<textarea name="message" placeholder="Seus desafios, objetivos e o que gostaria de construir. Não inclua dados de pacientes." required minLength={10} maxLength={3000} /></label>
+        <label className="inteiro">Conte um pouco sobre seu momento profissional *<textarea key={"msg" + envio} rows={1} onInput={crescer} name="message" placeholder="Seus desafios, objetivos e o que gostaria de construir. Não inclua dados de pacientes." required minLength={10} maxLength={3000} /></label>
         <p className="inteiro">Não inclua informações ou dados pessoais de pacientes.</p>
         <label className="armadilha" aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
         <label className="inteiro aceite"><input type="checkbox" name="consent" required /><span>Concordo com o uso dos meus dados para responder a este contato, conforme o <a className="elo" href={PRIVACIDADE}>aviso de privacidade</a>.</span></label>

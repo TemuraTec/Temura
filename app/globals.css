@@ -145,7 +145,7 @@
   form .inteiro { grid-column:1 / -1; }
   input:not([type=checkbox]), select, textarea { display:block; width:100%; margin-top:6px; padding:12px 0; background:transparent; border:0; border-bottom:1px solid rgba(244,243,239,.45); border-radius:0; color:var(--titulo); font:400 17px 'DM Sans','DM Sans reserva',sans-serif; }
   select option { background:var(--asfalto); }
-  textarea { resize:vertical; min-height:96px; }
+  textarea { resize:none; overflow:hidden; field-sizing:content; } /* começa com uma linha e cresce com o texto */
   input:focus, select:focus, textarea:focus { outline:0; border-bottom:2px solid var(--titulo); }
   .aceite { display:flex; gap:12px; align-items:flex-start; }
   .aceite input { appearance:none; -webkit-appearance:none; display:grid; place-content:center; width:22px; height:22px; margin-top:1px; flex:none; border:1.5px solid var(--rotulo); background:transparent; cursor:pointer; }
