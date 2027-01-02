@@ -4,6 +4,8 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { Aviso } from "../aviso";
 import { Fluxo } from "../fluxo";
+import { Bolha } from "./bolha";
+import { Esqueleto } from "./esqueleto";
 import { CONTATO, PRIVACIDADE, paginas } from "./paginas";
 
 // Efeitos em public/v2: o óleo desenha o fundo e a onda que troca de página; os títulos cuidam das entradas.
@@ -27,6 +29,7 @@ export function Casca({ children }: { children: ReactNode }) {
   const [privacy, setPrivacy] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const trocando = useRef(false);
+  const [esperando, setEsperando] = useState(false); // a onda cobriu e a página nova ainda não chegou
 
   // As dúvidas abrem e fecham deslizando. Sem JavaScript ou com "reduzir movimento", abrem na hora.
   useEffect(() => {
@@ -107,6 +110,7 @@ export function Casca({ children }: { children: ReactNode }) {
       const coberta = oleo.cobrir(teclado ? r.left + r.width / 2 : e.clientX, teclado ? r.top + r.height / 2 : e.clientY);
       router.prefetch(url.pathname);
       await coberta;
+      setEsperando(true);
       router.push(url.pathname + url.hash);
       // sem resposta (rede caiu no meio): abre do jeito comum, para ninguém ficar preso atrás do óleo
       setTimeout(() => {
@@ -123,6 +127,7 @@ export function Casca({ children }: { children: ReactNode }) {
     const w = window as Efeitos;
     w.titulos?.atualizar();
     w.oleo?.atualizar();
+    setEsperando(false);
     if (!trocando.current) return;
     w.oleo?.revelar().then(() => { trocando.current = false; });
   }, [rota]);
@@ -227,6 +232,7 @@ export function Casca({ children }: { children: ReactNode }) {
         <span className="barra vidro" aria-hidden="true" />
         <Link className="marca" href="/" aria-label="Temura, início"><img src="/brand/temura-simbolo-branco.png" alt="" /><span>temura<sup>®</sup></span></Link>
         <nav aria-label="Principal">
+          <Bolha />
           {doMenu.map((p) => <Link key={p.href} href={p.href} aria-current={atual(p.href)}>{p.nome}</Link>)}
           <Link className="conversar" href={CONTATO} aria-current={atual(CONTATO)}><span>Vamos conversar</span><span className="seta" aria-hidden="true">↗&#xFE0E;</span></Link>
         </nav>
@@ -241,6 +247,7 @@ export function Casca({ children }: { children: ReactNode }) {
       </header>
 
       <main id="conteudo">{children}</main>
+      {esperando && <Esqueleto classe="da-pagina" aviso="Carregando a página" />}
 
       <footer>
         <Fluxo>

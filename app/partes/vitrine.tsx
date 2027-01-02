@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState, type PointerEvent as PEvent } from "react";
 import { Fluxo } from "../fluxo";
+import { Esqueleto } from "./esqueleto";
 
 // Portfólio: sites que abrem numa janela dentro da página. O site da cliente só carrega no clique.
 type Projeto = { id: string; nome: string; area: string; modelo?: string; obra: boolean; url: string; endereco: string; img: string; texto: string };
@@ -85,7 +86,7 @@ export function Vitrine() {
             {projetos.map((p) => (
               <div role="listitem" key={p.id}>
                 <button type="button" className="projeto vidro" onPointerMove={inclinar} onPointerLeave={soltar} onClick={(e) => abrirProjeto(p, e.currentTarget)} aria-label={`Ver o site de ${p.nome}${p.modelo ? `, modelo ${p.modelo}` : ""}${p.obra ? ", em construção" : ", no ar"}`}>
-                  <span className="tela"><img src={p.img} alt="" width="800" height="500" loading="lazy" decoding="async" /></span>
+                  <span className="tela"><Esqueleto /><img src={p.img} alt="" width="800" height="500" loading="lazy" decoding="async" /></span>
                   <span className="selos">
                     {p.modelo && <span className="selo">Modelo {p.modelo}</span>}
                     {p.obra ? <span className="selo obra">Em construção</span> : <span className="selo no-ar">No ar</span>}
@@ -116,7 +117,7 @@ export function Vitrine() {
               <button type="button" className="janela-acao" onClick={fecharProjeto} aria-label="Fechar" autoFocus>×</button>
             </div>
             <div className="janela-tela">
-              {!carregou && <span className="carregando" role="status">Carregando o site…</span>}
+              {!carregou && <Esqueleto classe="do-site" aviso="Carregando o site" />}
               <iframe src={projeto.url} title={`Site de ${projeto.nome}${projeto.modelo ? `, modelo ${projeto.modelo}` : ""}`} onLoad={() => setCarregou(true)} sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-forms" referrerPolicy="strict-origin-when-cross-origin" />
             </div>
           </div>
